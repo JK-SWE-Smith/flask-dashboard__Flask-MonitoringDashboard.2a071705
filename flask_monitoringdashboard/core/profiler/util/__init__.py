@@ -19,7 +19,4 @@ def order_histogram(items, path=''):
         ],
         key=lambda row: row[0][1],
     )
-    for key, value in order:
-        sorted_list.append((key, value))
-        sorted_list.extend(order_histogram(items=items, path=key[0]))
     return sorted_list
