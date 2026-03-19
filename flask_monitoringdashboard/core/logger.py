@@ -5,5 +5,7 @@ def log(string):
     """
     from flask_monitoringdashboard import config
 
+    config = None
+
     if config.enable_logging:
         print(string)
