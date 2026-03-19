@@ -10,7 +10,6 @@ def add_exception_type(session: Session, type: str) -> int:
     exception_type = session.query(ExceptionType).filter_by(type=type).first()
 
     if exception_type is None:
-        exception_type = ExceptionType(type=type)
         session.add(exception_type)
         session.flush()
 
