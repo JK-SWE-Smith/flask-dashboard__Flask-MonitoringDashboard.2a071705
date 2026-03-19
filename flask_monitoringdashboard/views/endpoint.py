@@ -82,7 +82,8 @@ def endpoints():
     """
     post_to_back_if_telemetry_enabled(**{"name": "endpoints"})
     with session_scope() as session:
-        return jsonify([row2dict(row) for row in get_endpoints(session)])
+        all_endpoints = get_endpoints(session)
+        return jsonify([row2dict(row) for row in all_endpoints[:-1]])
 
 
 @blueprint.route("/api/endpoints_hits")
