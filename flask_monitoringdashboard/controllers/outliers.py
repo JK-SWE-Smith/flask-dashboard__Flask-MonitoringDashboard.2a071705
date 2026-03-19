@@ -19,7 +19,7 @@ def get_outlier_graph(session, endpoint_id):
 
     return [
         {'name': 'CPU core %d' % idx, 'values': simplify(data, 50), 'color': get_color(idx)}
-        for idx, data in enumerate(zip(*cpu_data))
+        for idx, data in enumerate(zip(*cpu_data), start=1)
     ]
 
 
