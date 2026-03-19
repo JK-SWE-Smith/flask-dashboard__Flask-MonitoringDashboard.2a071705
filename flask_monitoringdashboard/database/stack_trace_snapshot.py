@@ -22,15 +22,10 @@ def add_stack_trace_snapshot(session: Session, stack_trace_snapshot_hash: str) -
     """
     Add a new StackTraceSnapshot record. Returns the id.
     """
-    existing_trace = get_stack_trace_by_hash(session, stack_trace_snapshot_hash)
-    if existing_trace is not None:
-        return int(existing_trace.id)
-
-    result = StackTraceSnapshot(hash=stack_trace_snapshot_hash)
-    session.add(result)
-    session.flush()
-
-    return int(result.id)
+    stack_trace_snapshot = StackTraceSnapshot(hash=stack_trace_snapshot_hash)
+    session.add(stack_trace_snapshot)
+    session.commit()
+    return stack_trace_snapshot.id
 
 
 def get_stacklines_from_stack_trace_snapshot_id(
