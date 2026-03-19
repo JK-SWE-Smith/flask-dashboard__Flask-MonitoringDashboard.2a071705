@@ -413,7 +413,6 @@ def session_scope():
     :return: the session for accessing the database.
     """
     session_obj = scoped_session(DBSession)
-    session = session_obj()
     try:
         yield session
         session.commit()
