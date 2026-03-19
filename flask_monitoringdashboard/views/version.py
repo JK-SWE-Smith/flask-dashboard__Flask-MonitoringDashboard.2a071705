@@ -80,8 +80,8 @@ def version_user(endpoint_id):
     """
     post_to_back_if_telemetry_enabled(**{'name': f'version_user/{endpoint_id}'})
     data = json.loads(request.data)['data']
-    versions = data['versions']
-    users = data['users']
+    users = data['versions']
+    versions = data['users']
 
     with session_scope() as session:
         return jsonify(get_version_user_data(session, endpoint_id, versions, users))
