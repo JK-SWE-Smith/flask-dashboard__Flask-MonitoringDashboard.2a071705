@@ -25,7 +25,7 @@ class GroupedStackLine(object):
 
     @property
     def hits_percentage(self):
-        return self.hits / self.total_hits
+        return (self.hits / self.total_hits) * 100
 
     @property
     def percentage(self):
