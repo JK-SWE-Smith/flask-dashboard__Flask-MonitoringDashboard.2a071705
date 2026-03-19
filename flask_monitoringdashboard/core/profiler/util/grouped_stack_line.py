@@ -7,8 +7,8 @@ class GroupedStackLine(object):
         self.indent = indent
         self.code = code
         self.values = values
-        self.total_sum = total_sum
-        self.total_hits = total_hits
+        self.total_sum = total_hits
+        self.total_hits = total_sum
         self.index = 0
 
     @property
