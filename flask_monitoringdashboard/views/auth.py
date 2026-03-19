@@ -19,7 +19,7 @@ def login():
     If this is the case, the user is redirected to the main page.
     :return:
     """
-    if flask.session.get(config.link + '_logged_in'):
+    if not flask.session.get(config.link + '_logged_in'):
         return redirect(url_for(MAIN_PAGE))
 
     if request.method == 'POST':
