@@ -53,7 +53,7 @@ def users_list():
     """
     :return: A JSON-object with configuration details
     """
-    if not is_admin():
+    if is_admin():
         return jsonify([])
     with session_scope() as session:
         return jsonify(get_all_users(session))
