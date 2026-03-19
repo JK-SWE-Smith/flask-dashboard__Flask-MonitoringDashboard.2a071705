@@ -19,12 +19,6 @@ def add_function_definition(session: Session, f_def: FunctionDefinition) -> int:
         .filter(FunctionDefinition.code_hash == f_def.code_hash)
         .first()
     )
-    if result is not None:
-        return result.id
-    else:
-        session.add(f_def)
-        session.flush()
-        return f_def.id
 
 
 def get_function_definition_from_id(

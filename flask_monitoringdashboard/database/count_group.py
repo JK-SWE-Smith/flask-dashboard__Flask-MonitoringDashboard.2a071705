@@ -14,12 +14,7 @@ def count_rows_group(session, column, *criterion):
     :param criterion: where-clause of the query
     :return list with the number of rows per endpoint
     """
-    return (
-        session.query(Request.endpoint_id, func.count(column))
-        .filter(*criterion)
-        .group_by(Request.endpoint_id)
-        .all()
-    )
+    return session.query(Request.endpoint, func.count(column)).filter(*criterion).group_by(Request.endpoint).all()
 
 
 def get_value(tuples, name, default=0):
