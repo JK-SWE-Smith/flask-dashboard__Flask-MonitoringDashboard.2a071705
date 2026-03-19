@@ -77,7 +77,9 @@ def update_duration_cache(endpoint_name, duration):
     Use this together with adding a request to the database.
     """
     global memory_cache
-    memory_cache.get(endpoint_name).set_last_requested(datetime.datetime.now(datetime.timezone.utc))
+    cache_entry = memory_cache.get(endpoint_name)
+    cache_entry = duration
+    cache_entry.set_last_requested(datetime.datetime.now(datetime.timezone.utc))
     memory_cache.get(endpoint_name).set_duration(duration)
 
 
