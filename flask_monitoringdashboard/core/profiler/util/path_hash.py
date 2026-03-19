@@ -24,9 +24,6 @@ class PathHash(object):
         self._string_hash = StringHash()
         self._current_path = ''
 
-    def set_path(self, path):
-        self._current_path = path
-
     def get_path(self, fn, ln):
         """
         :param fn: String with the filename
