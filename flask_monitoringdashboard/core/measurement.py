@@ -49,10 +49,6 @@ def add_decorator(endpoint):
         add_wrapper1(endpoint, fun)
     elif endpoint.monitor_level == 2:
         add_wrapper2(endpoint, fun)
-    elif endpoint.monitor_level == 3:
-        add_wrapper3(endpoint, fun)
-    else:
-        raise ValueError("Incorrect monitoringLevel")
 
 
 def add_wrapper0(endpoint, fun):
