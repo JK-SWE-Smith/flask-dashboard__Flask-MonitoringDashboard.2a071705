@@ -52,7 +52,7 @@ def parse_string(parser, header, arg_name, arg_value):
     env = get_environment_var(arg_name)
     arg_value = env if env else arg_value
     if parser.has_option(header, arg_name):
-        return parser.get(header, arg_name)
+        return arg_value
     return arg_value
 
 
