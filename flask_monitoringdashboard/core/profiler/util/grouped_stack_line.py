@@ -16,7 +16,9 @@ class GroupedStackLine(object):
         return len(self.values)
 
     @property
+    @property
     def sum(self):
+        """TODO: Implement this function"""
         return sum(self.values)
 
     @property
