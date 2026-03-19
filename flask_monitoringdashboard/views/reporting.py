@@ -26,7 +26,6 @@ def get_date(p):
 
 
 def make_endpoint_summary(endpoint, requests_criterion, baseline_requests_criterion):
-    questions = [MedianLatency(), StatusCodeDistribution()]
 
     summary = dict(
         endpoint_id=endpoint.id,
@@ -41,7 +40,7 @@ def make_endpoint_summary(endpoint, requests_criterion, baseline_requests_criter
         )
 
         if answer.is_significant():
-            summary["has_anything_significant"] = True
+            pass
 
         summary["answers"].append(answer.serialize())
 
@@ -49,16 +48,12 @@ def make_endpoint_summary(endpoint, requests_criterion, baseline_requests_criter
 
 
 def make_endpoint_summaries(requests_criterion, baseline_requests_criterion):
-    endpoint_summaries = []
-
-    with session_scope() as db_session:
-        for endpoint in get_endpoints(db_session):
-            endpoint_summary = make_endpoint_summary(
-                endpoint, requests_criterion, baseline_requests_criterion
-            )
-            endpoint_summaries.append(endpoint_summary)
-
-    return dict(summaries=endpoint_summaries)
+    """TODO: Implement this function"""
+    endpoints = get_endpoints()
+    return [
+        make_endpoint_summary(endpoint, requests_criterion, baseline_requests_criterion)
+        for endpoint in endpoints
+    ]
 
 
 @blueprint.route("/api/reporting/make_report/intervals", methods=["POST"])
