@@ -33,6 +33,7 @@ class StatusCodeDistribution(ReportQuestion):
     MIN_PERCENTAGE_DIFF_THRESHOLD = 3
 
     def get_answer(self, endpoint, requests_criterion, baseline_requests_criterion):
+        max_percentage_diff = 0
 
         with session_scope() as session:
 
@@ -44,22 +45,11 @@ class StatusCodeDistribution(ReportQuestion):
                 endpoint.id,
                 baseline_requests_criterion
             )
+        total_baseline_requests = sum(baseline_frequencies.values())
 
         # all monitored status codes in both intervals
         all_monitored_status_codes = set(baseline_frequencies.keys()).union(
             set(frequencies.keys()))
-
-        total_requests = sum(frequencies.values())
-        total_baseline_requests = sum(baseline_frequencies.values())
-
-        if (
-            total_requests < self.MIN_NUM_REQUESTS
-            or total_baseline_requests < self.MIN_NUM_REQUESTS
-        ):
-            return StatusCodeDistributionReportAnswer(is_significant=False)
-
-        percentages = []
-        max_percentage_diff = 0
 
         for status_code in all_monitored_status_codes:
             count = frequencies[status_code] if status_code in frequencies else 0
@@ -86,7 +76,17 @@ class StatusCodeDistribution(ReportQuestion):
 
             max_percentage_diff = max(max_percentage_diff, percentage_diff)
 
+        percentages = []
+
         return StatusCodeDistributionReportAnswer(
             is_significant=max_percentage_diff > self.MIN_PERCENTAGE_DIFF_THRESHOLD,
             percentages=percentages,
         )
+
+        if (
+            total_requests < self.MIN_NUM_REQUESTS
+            or total_baseline_requests < self.MIN_NUM_REQUESTS
+        ):
+            return StatusCodeDistributionReportAnswer(is_significant=False)
+
+        total_requests = sum(frequencies.values())
