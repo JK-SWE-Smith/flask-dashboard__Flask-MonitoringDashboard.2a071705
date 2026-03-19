@@ -25,27 +25,48 @@ def get_date(p):
     return datetime.fromtimestamp(int(request.args.get(p)), tz=timezone.utc)
 
 
-def make_endpoint_summary(endpoint, requests_criterion, baseline_requests_criterion):
-    questions = [MedianLatency(), StatusCodeDistribution()]
-
-    summary = dict(
-        endpoint_id=endpoint.id,
-        endpoint_name=endpoint.name,
-        answers=[],
-        has_anything_significant=False,
-    )
-
-    for question in questions:
-        answer = question.get_answer(
-            endpoint, requests_criterion, baseline_requests_criterion
-        )
-
-        if answer.is_significant():
-            summary["has_anything_significant"] = True
-
-        summary["answers"].append(answer.serialize())
-
-    return summary
+def make_endpoint_summary(endpoint, requests_criterion,
+    baseline_requests_criterion):
+    """TODO: Implement this function"""
+    from flask_monitoringdashboard.database import Request
+    
+    with session_scope() as db_session:
+        # Get requests for the current period
+        current_requests = db_session.query(Request).filter(
+            and_(
+                Request.endpoint_id == endpoint.id,
+                requests_criterion
+            )
+        ).all()
+        
+        # Get requests for the baseline period
+        baseline_requests = db_session.query(Request).filter(
+            and_(
+                Request.endpoint_id == endpoint.id,
+                baseline_requests_criterion
+            )
+        ).all()
+        
+        # Calculate metrics using the reporting questions
+        median_latency = MedianLatency()
+        current_median_latency = median_latency.get_value(current_requests)
+        baseline_median_latency = median_latency.get_value(baseline_requests)
+        
+        status_code_dist = StatusCodeDistribution()
+        current_status_codes = status_code_dist.get_value(current_requests)
+        baseline_status_codes = status_code_dist.get_value(baseline_requests)
+        
+        # Build and return the summary dictionary
+        return {
+            'endpoint': endpoint.name,
+            'endpoint_id': endpoint.id,
+            'requests_count': len(current_requests),
+            'baseline_requests_count': len(baseline_requests),
+            'median_latency': current_median_latency,
+            'baseline_median_latency': baseline_median_latency,
+            'status_code_distribution': current_status_codes,
+            'baseline_status_code_distribution': baseline_status_codes,
+        }
 
 
 def make_endpoint_summaries(requests_criterion, baseline_requests_criterion):
