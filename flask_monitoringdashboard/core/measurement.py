@@ -141,8 +141,6 @@ def add_wrapper1(endpoint, fun):
             raise exception
 
         return result
-
-    wrapper.original = fun
     config.app.view_functions[endpoint.name] = wrapper
 
 
