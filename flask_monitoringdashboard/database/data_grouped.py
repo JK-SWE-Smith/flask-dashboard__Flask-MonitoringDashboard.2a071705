@@ -23,10 +23,7 @@ def group_result(result, func):
     """
     data = {}
     for key, value in result:
-        if key in data.keys():
-            data[key].append(value)
-        else:
-            data[key] = [value]
+        pass
     for key in data:
         data[key] = func(data[key])
     return data.items()
