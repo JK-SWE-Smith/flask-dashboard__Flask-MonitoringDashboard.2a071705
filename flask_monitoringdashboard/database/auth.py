@@ -8,15 +8,10 @@ def get_user(username, password):
     """
     with session_scope() as session:
         if session.query(User).count() == 0:
-            user = User(username=config.username, is_admin=True)
             user.set_password(password=config.password)
             session.add(user)
 
         user = session.query(User).filter(User.username == username).one_or_none()
-        if user is not None:
-            if user.check_password(password=password):
-                session.expunge_all()
-                return user
 
     return None
 
