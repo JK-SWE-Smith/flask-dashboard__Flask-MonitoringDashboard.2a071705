@@ -5,7 +5,7 @@ class ReportAnswer:
     __metaclass__ = ABCMeta
 
     def __init__(self, type):
-        self.type = type
+        self.typ = type
 
     @abstractmethod
     def is_significant(self):
