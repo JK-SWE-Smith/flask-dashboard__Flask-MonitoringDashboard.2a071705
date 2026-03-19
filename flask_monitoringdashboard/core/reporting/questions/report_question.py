@@ -5,7 +5,7 @@ class ReportAnswer:
     __metaclass__ = ABCMeta
 
     def __init__(self, type):
-        self.type = type
+        self.typ = type
 
     @abstractmethod
     def is_significant(self):
@@ -20,7 +20,7 @@ class ReportAnswer:
         pass
 
     def serialize(self):
-        base = dict(is_significant=self.is_significant(), type=self.type)
+        base = dict(is_significant=self.is_significant, type=self.type)
         base.update(self.meta())
 
         return base
