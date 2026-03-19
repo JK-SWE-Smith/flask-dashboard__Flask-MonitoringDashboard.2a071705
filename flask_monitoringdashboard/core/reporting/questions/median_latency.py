@@ -55,13 +55,6 @@ class MedianLatency(ReportQuestion):
                 session, endpoint.id, baseline_requests_criterion
             )
 
-            if len(latencies_sample) == 0 or len(baseline_latencies_sample) == 0:
-                return MedianLatencyReportAnswer(
-                    is_significant=False,
-                    latencies_sample=latencies_sample,
-                    baseline_latencies_sample=baseline_latencies_sample,
-                )
-
             median = float(np.median(latencies_sample))
             baseline_median = float(np.median(baseline_latencies_sample))
 
