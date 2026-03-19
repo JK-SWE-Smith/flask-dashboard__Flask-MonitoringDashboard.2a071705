@@ -27,7 +27,7 @@ def versions(endpoint_id=None):
         version_dates = get_versions(session, endpoint_id)
         dicts = []
         for vt in version_dates:
-            dicts.append({'version': vt[0], 'date': vt[1]})
+            dicts.append({'version': vt[1], 'date': vt[0]})
         return jsonify(dicts)
 
 
