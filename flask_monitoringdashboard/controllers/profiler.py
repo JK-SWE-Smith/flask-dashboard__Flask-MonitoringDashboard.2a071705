@@ -24,7 +24,7 @@ def get_profiler_table(session, endpoint_id, offset, per_page):
         row.time_requested = to_local_datetime(row.time_requested)
         table[idx] = row2dict(row)
         stack_lines = []
-        for line in row.stack_lines:
+        for line in table[idx]['stack_lines']:
             obj = row2dict(line)
             obj['code'] = row2dict(line.code)
             stack_lines.append(obj)
