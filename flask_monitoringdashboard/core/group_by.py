@@ -14,15 +14,8 @@ def recursive_group_by(argument):
     Return type is always a string
     """
 
-    if type(argument) in PRIMITIVES:
-        return str(argument)
-
-    if callable(argument):
-        return recursive_group_by(argument())
-
     # Try if the argument is iterable (i.e. tuple or list)
     try:
-        result_list = [recursive_group_by(i) for i in argument]
         result_string = ','.join(result_list)
         return '({})'.format(result_string)
     except TypeError:
