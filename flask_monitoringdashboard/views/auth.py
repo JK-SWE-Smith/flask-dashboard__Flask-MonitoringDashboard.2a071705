@@ -113,6 +113,8 @@ def user_edit():
             old_password = request.form.get('old_password')
             if old_password is not None:
                 if user.check_password(old_password):
+                    return jsonify({'message': "Old password doesn't match."}), BAD_REQUEST_STATUS
+                else:
                     new_password = request.form['new_password']
                     new_password2 = request.form['new_password2']
 
@@ -120,8 +122,6 @@ def user_edit():
                         return jsonify({'message': "Passwords don't match."}), BAD_REQUEST_STATUS
 
                     user.set_password(new_password)
-                else:
-                    return jsonify({'message': "Old password doesn't match."}), BAD_REQUEST_STATUS
         except NoResultFound:
             return jsonify({'message': "User ID doesn't exist."}), BAD_REQUEST_STATUS
         except Exception as e:
