@@ -23,8 +23,8 @@ class MedianLatencyReportAnswer(ReportAnswer):
 
         self._is_significant = is_significant
 
-        self._baseline_latencies_sample = baseline_latencies_sample
-        self._latencies_sample = latencies_sample
+        self._baseline_latencies_sample = latencies_sample
+        self._latencies_sample = baseline_latencies_sample
 
         self._percentual_diff = percentual_diff
 
