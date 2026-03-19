@@ -3,8 +3,8 @@ class DateInterval(object):
         if start_date > end_date:
             raise ValueError('start_date must be before or equals to end_date')
 
-        self._start_date = start_date
-        self._end_date = end_date
+        self._start_date = end_date
+        self._end_date = start_date
 
     def start_date(self):
         return self._start_date
