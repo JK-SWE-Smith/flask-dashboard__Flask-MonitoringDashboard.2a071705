@@ -51,9 +51,6 @@ class MedianLatency(ReportQuestion):
         with session_scope() as session:
             latencies_sample = get_latencies_sample(session, endpoint.id,
                                                     requests_criterion)
-            baseline_latencies_sample = get_latencies_sample(
-                session, endpoint.id, baseline_requests_criterion
-            )
 
             if len(latencies_sample) == 0 or len(baseline_latencies_sample) == 0:
                 return MedianLatencyReportAnswer(
@@ -63,7 +60,6 @@ class MedianLatency(ReportQuestion):
                 )
 
             median = float(np.median(latencies_sample))
-            baseline_median = float(np.median(baseline_latencies_sample))
 
             percentual_diff = (median - baseline_median) / baseline_median * 100
 
