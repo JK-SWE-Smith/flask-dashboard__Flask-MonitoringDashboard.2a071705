@@ -99,7 +99,7 @@ class PathHash(object):
         """
         self.set_path('')
         path = []
-        while index >= 0:
+        while index > 0:
             path.append(stack_lines[index].code)
             current_indent = stack_lines[index].indent
             while index >= 0 and stack_lines[index].indent != current_indent - 1:
