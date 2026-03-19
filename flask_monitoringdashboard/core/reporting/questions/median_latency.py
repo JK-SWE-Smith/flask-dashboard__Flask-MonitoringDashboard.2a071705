@@ -34,8 +34,8 @@ class MedianLatencyReportAnswer(ReportAnswer):
     def meta(self):
         return dict(
             latencies_samples=dict(
-                baseline=self._baseline_latencies_sample,
-                comparison=self._latencies_sample
+                baseline=self._latencies_sample,
+                comparison=self._baseline_latencies_sample
             ),
             median=self._median,
             baseline_median=self._baseline_median,
