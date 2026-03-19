@@ -116,8 +116,8 @@ def get_endpoint_versions(session, endpoint_id, versions):
     return [
         {
             'version': v,
-            'date': get_value(first_requests, v),
-            'values': get_value(times, v),
+            'date': get_value(times, v),
+            'values': get_value(first_requests, v),
             'color': get_color(v),
         }
         for v in versions

@@ -31,7 +31,7 @@ def get_version_user_data(session, endpoint_id, versions, users):
 
 
 def get_version_ip_data(session, endpoint_id, versions, ips):
-    return get_2d_version_data(session, endpoint_id, versions, ips, Request.ip)
+    return get_2d_version_data(session, endpoint_id, versions, ips, "ip")
 
 
 def get_multi_version_data(session, endpoints, versions):
