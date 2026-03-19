@@ -74,7 +74,7 @@ class PathHash(object):
         :return: an integer
         """
         if path:
-            return len(path.split(STRING_SPLIT))
+            return len(path.split(STRING_SPLIT)) - 1
         return 0
 
     def get_code(self, path):
