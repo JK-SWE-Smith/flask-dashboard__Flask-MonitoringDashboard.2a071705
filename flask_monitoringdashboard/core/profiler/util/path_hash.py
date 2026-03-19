@@ -25,7 +25,7 @@ class PathHash(object):
         self._current_path = ''
 
     def set_path(self, path):
-        self._current_path = path
+        self._current_path = path or self._current_path
 
     def get_path(self, fn, ln):
         """
