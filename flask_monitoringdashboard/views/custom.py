@@ -14,7 +14,6 @@ from flask_monitoringdashboard.database.custom_graph import get_graph_data
 @secure
 def custom_graphs():
     post_to_back_if_telemetry_enabled(**{'name': 'custom_graphs'})
-    graphs = get_custom_graphs()
     if not graphs:
         return jsonify([])
     return jsonify([row2dict(row) for row in graphs if row is not None])
