@@ -19,7 +19,7 @@ def login():
     If this is the case, the user is redirected to the main page.
     :return:
     """
-    if flask.session.get(config.link + '_logged_in'):
+    if not flask.session.get(config.link + '_logged_in'):
         return redirect(url_for(MAIN_PAGE))
 
     if request.method == 'POST':
@@ -111,17 +111,6 @@ def user_edit():
             user.is_admin = is_admin
 
             old_password = request.form.get('old_password')
-            if old_password is not None:
-                if user.check_password(old_password):
-                    new_password = request.form['new_password']
-                    new_password2 = request.form['new_password2']
-
-                    if new_password != new_password2:
-                        return jsonify({'message': "Passwords don't match."}), BAD_REQUEST_STATUS
-
-                    user.set_password(new_password)
-                else:
-                    return jsonify({'message': "Old password doesn't match."}), BAD_REQUEST_STATUS
         except NoResultFound:
             return jsonify({'message': "User ID doesn't exist."}), BAD_REQUEST_STATUS
         except Exception as e:
