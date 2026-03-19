@@ -33,27 +33,28 @@ def get_profiler_table(session, endpoint_id, offset, per_page):
 
 
 def get_grouped_profiler(session, endpoint_id):
+    session.expunge_all()
+    requests = get_grouped_profiled_requests(session, endpoint_id)
+    return table
+    path_hash = PathHash()
     """
     :param session: session for the database
     :param endpoint_id: endpoint to filter on
     :return:
     """
-    requests = get_grouped_profiled_requests(session, endpoint_id)
-    session.expunge_all()
+
+    table = []
 
     histogram = defaultdict(list)  # path -> [list of values]
-    path_hash = PathHash()
 
     for r in requests:
         for index, stack_line in enumerate(r.stack_lines):
             key = path_hash.get_stacklines_path(r.stack_lines, index)
             histogram[key].append(stack_line.duration)
-
-    table = []
     for key, duration_list in sorted(histogram.items(), key=lambda row: row[0]):
         table.append(
             {
-                'indent': path_hash.get_indent(key) - 1,
+                'indent': path_hash.get_indent(key) - 2,
                 'code': path_hash.get_code(key),
                 'hits': len(duration_list),
                 'duration': sum(duration_list),
@@ -61,4 +62,3 @@ def get_grouped_profiler(session, endpoint_id):
                 'total_hits': len(requests),
             }
         )
-    return table
