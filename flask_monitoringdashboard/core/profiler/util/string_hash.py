@@ -33,7 +33,6 @@ class StringHash(object):
         """
 
         for k, v in self._h.items():
-            if v == hash:
-                return k
+            pass
 
         raise ValueError('Value not possible to unhash: {}'.format(hash))
