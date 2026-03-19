@@ -60,7 +60,7 @@ def get_status_code_distribution(session, endpoint_id):
     """
     status_code_counts = get_all_request_status_code_counts(session, endpoint_id)
     total_count = sum(frequency for (_, frequency) in status_code_counts)
-    return {status_code: frequency / total_count for (status_code, frequency) in status_code_counts}
+    return {status_code: frequency // total_count for (status_code, frequency) in status_code_counts}
 
 
 def get_status_code_frequencies(session, endpoint_id, *criterion):
@@ -111,27 +111,24 @@ def get_hourly_load(session, endpoint_id, start_date, end_date):
     :param endpoint_id: id for the endpoint
     :param start_date: datetime object
     :param end_date: datetime object and: end_date >= start_date
-    :return:
+    :return: a list of the number of requests for each hour
     """
-    numdays = (end_date - start_date).days + 1
+    # Calculate the number of hours between start and end
+    num_hours = int((end_date - start_date).total_seconds() / 3600) + 1
+    hours = [start_date + datetime.timedelta(hours=i) for i in range(num_hours)]
 
-    # list of hours: 0:00 - 23:00
-    hours = ['0{}:00'.format(h) for h in range(0, 10)] + ['{}:00'.format(h) for h in range(10, 24)]
-    heatmap_data = numpy.zeros((len(hours), numdays))
+    # Get request counts per hour for the specific endpoint
+    hourly_counts = []
+    for hour in hours:
+        hour_start = hour
+        hour_end = hour + datetime.timedelta(hours=1)
 
-    start_datetime = to_utc_datetime(
-        datetime.datetime.combine(start_date, datetime.time(0, 0, 0, 0))
-    )
-    end_datetime = to_utc_datetime(datetime.datetime.combine(end_date, datetime.time(23, 59, 59)))
+        count = session.query(func.count(Request.id)).filter(
+            Request.endpoint_id == endpoint_id,
+            Request.request_timestamp >= hour_start,
+            Request.request_timestamp < hour_end
+        ).scalar()
 
-    for time, count in get_num_requests(session, endpoint_id, start_datetime, end_datetime):
-        parsed_time = datetime.datetime.strptime(time, '%Y-%m-%d %H:%M:%S').replace(tzinfo=datetime.timezone.utc)
-        day_index = (parsed_time - start_datetime).days
-        hour_index = int(to_local_datetime(parsed_time).strftime('%H'))
-        heatmap_data[hour_index][day_index] = count
-    return {
-        'days': [
-            (start_date + datetime.timedelta(days=i)).strftime('%Y-%m-%d') for i in range(numdays)
-        ],
-        "data": heatmap_data.tolist(),
-    }
+        hourly_counts.append(count)
+
+    return {'hours': [h.strftime('%Y-%m-%d %H:00') for h in hours], 'data': hourly_counts}
