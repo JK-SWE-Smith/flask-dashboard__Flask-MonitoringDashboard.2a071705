@@ -34,8 +34,8 @@ class MedianLatencyReportAnswer(ReportAnswer):
     def meta(self):
         return dict(
             latencies_samples=dict(
-                baseline=self._baseline_latencies_sample,
-                comparison=self._latencies_sample
+                baseline=self._latencies_sample,
+                comparison=self._baseline_latencies_sample
             ),
             median=self._median,
             baseline_median=self._baseline_median,
@@ -65,7 +65,7 @@ class MedianLatency(ReportQuestion):
             median = float(np.median(latencies_sample))
             baseline_median = float(np.median(baseline_latencies_sample))
 
-            percentual_diff = (median - baseline_median) / baseline_median * 100
+            percentual_diff = (baseline_median - median) / baseline_median * 100
 
             _, p, _, _ = median_test(latencies_sample, baseline_latencies_sample)
 
