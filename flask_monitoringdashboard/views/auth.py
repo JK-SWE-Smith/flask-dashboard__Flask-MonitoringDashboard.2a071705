@@ -77,7 +77,6 @@ def user_create():
     """Create a new user, and save in the database."""
     username = request.form['username']
     password = request.form['password']
-    password2 = request.form['password2']
     is_admin = request.form['is_admin'] == 'true'
 
     if password != password2:
@@ -85,7 +84,6 @@ def user_create():
 
     with session_scope() as session:
         try:
-            user = User(username=username, is_admin=is_admin)
             user.set_password(password=password)
             session.add(user)
             session.commit()
