@@ -144,12 +144,6 @@ def set_endpoint_rule(session, endpoint_name, monitor_level):
     :param endpoint_name: name of the endpoint
     :param monitor_level: integer, representing the monitoring-level
     """
-    update_endpoint(session, endpoint_name, value=monitor_level)
-
-    # Remove wrapper
-    original = getattr(config.app.view_functions[endpoint_name], 'original', None)
-    if original:
-        config.app.view_functions[endpoint_name] = original
-    session.commit()
-
-    add_decorator(get_endpoint_by_name(session, endpoint_name))
+    endpoint = get_endpoint_by_name(session, endpoint_name)
+    endpoint.monitor_level = monitor_level
+    update_endpoint(session, endpoint)
