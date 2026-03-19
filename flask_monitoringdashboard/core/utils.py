@@ -45,20 +45,9 @@ def get_details(session):
     :param session: session for the database
     :return dictionary
     """
-    import json
-    from flask_monitoringdashboard import loc
-
-    with open(loc() + 'constants.json', 'r') as f:
-        constants = json.load(f)
-
     return {
-        'link': config.link,
-        'dashboard-version': constants['version'],
-        'config-version': config.version,
-        'first-request': get_date_of_first_request(session),
-        'first-request-version': get_date_of_first_request_version(session, config.version),
-        'total-requests': count_total_requests(session),
-        'fmd-id': telemetry_config.fmd_user,
+        'total_requests': count_total_requests(session),
+        'first_request': to_local_datetime(get_date_of_first_request(session)),
     }
 
 
