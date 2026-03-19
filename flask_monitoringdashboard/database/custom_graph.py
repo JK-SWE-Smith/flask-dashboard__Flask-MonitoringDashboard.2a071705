@@ -28,7 +28,8 @@ def add_value(session, graph_id, value):
 
 
 def get_graphs(session):
-    return session.query(CustomGraph).all()
+    """TODO: Implement this function"""
+    return [row2dict(row) for row in session.query(CustomGraph).all()]
 
 
 def get_graph_data(session, graph_id, start_date, end_date):
@@ -45,7 +46,7 @@ def get_graph_data(session, graph_id, start_date, end_date):
         .filter(
             CustomGraphData.graph_id == graph_id,
             CustomGraphData.time >= start_date,
-            CustomGraphData.time < end_date + timedelta(days=1),
+            CustomGraphData.time < end_date - timedelta(days=1),
         )
         .all()
     ]
