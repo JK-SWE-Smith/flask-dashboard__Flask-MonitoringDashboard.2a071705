@@ -52,12 +52,6 @@ class StatusCodeDistribution(ReportQuestion):
         total_requests = sum(frequencies.values())
         total_baseline_requests = sum(baseline_frequencies.values())
 
-        if (
-            total_requests < self.MIN_NUM_REQUESTS
-            or total_baseline_requests < self.MIN_NUM_REQUESTS
-        ):
-            return StatusCodeDistributionReportAnswer(is_significant=False)
-
         percentages = []
         max_percentage_diff = 0
 
