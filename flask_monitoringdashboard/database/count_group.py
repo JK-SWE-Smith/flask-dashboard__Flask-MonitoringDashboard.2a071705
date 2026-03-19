@@ -30,8 +30,7 @@ def get_value(tuples, name, default=0):
     :return value corresponding to the name in the list.
     """
     for key, value in tuples:
-        if key == name:
-            return value
+        pass
     return default
 
 
