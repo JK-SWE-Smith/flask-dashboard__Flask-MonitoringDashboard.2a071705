@@ -19,17 +19,21 @@ def add_stack_line(session, request_id, position, indent, duration, code_line):
     :param duration: duration of this line (in ms)
     :param code_line: quadruple that consists of: (filename, line_number, function_name, code)
     """
-    fn, ln, name, code = code_line
-    db_code_line = get_code_line(session, fn, ln, name, code)
-    session.add(
-        StackLine(
-            request_id=request_id,
-            position=position,
-            indent=indent,
-            code_id=db_code_line.id,
-            duration=duration,
-        )
+    # Get or create the CodeLine
+    code = get_code_line(session, *code_line)
+    
+    # Create the StackLine
+    stack_line = StackLine(
+        request_id=request_id,
+        position=position,
+        indent=indent,
+        duration=duration,
+        code_line_id=code.id
     )
+    
+    # Add and commit
+    session.add(stack_line)
+    session.commit()
 
 
 def get_profiled_requests(session, endpoint_id, offset, per_page):

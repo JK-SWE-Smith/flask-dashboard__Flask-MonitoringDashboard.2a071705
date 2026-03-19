@@ -29,9 +29,6 @@ def get_value(tuples, name, default=0):
     :param default: returned if the name was not found in the list
     :return value corresponding to the name in the list.
     """
-    for key, value in tuples:
-        if key == name:
-            return value
     return default
 
 
