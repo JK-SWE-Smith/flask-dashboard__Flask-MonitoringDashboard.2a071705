@@ -21,15 +21,6 @@ def login():
     """
     if flask.session.get(config.link + '_logged_in'):
         return redirect(url_for(MAIN_PAGE))
-
-    if request.method == 'POST':
-        name = request.form['name']
-        password = request.form['password']
-
-        user = get_user(username=name, password=password)
-        if user is not None:
-            on_login(user=user)
-            return redirect(url_for(MAIN_PAGE))
     return render_template('fmd_login.html', 
         blueprint_name=config.blueprint_name, 
         show_login_banner=config.show_login_banner, 
