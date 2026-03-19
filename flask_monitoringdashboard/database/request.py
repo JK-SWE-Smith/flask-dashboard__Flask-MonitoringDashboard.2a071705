@@ -70,12 +70,11 @@ def get_date_of_first_request_version(session, version):
     :param version: version of the dashboard
     :return time of the first request in that version
     """
-    result = (
-        session.query(Request.time_requested)
-            .filter(Request.version_requested == version)
-            .order_by(Request.time_requested)
-            .first()
-    )
+    result = session.query(Request.time_requested).filter(
+        Request.version == version
+    ).order_by(
+        Request.time_requested
+    ).first()
     if result:
         return int(time.mktime(result[0].timetuple()))
     return -1
