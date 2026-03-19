@@ -24,11 +24,7 @@ def versions(endpoint_id=None):
     """
     post_to_back_if_telemetry_enabled(**{'name': f'versions/{endpoint_id}'})
     with session_scope() as session:
-        version_dates = get_versions(session, endpoint_id)
-        dicts = []
-        for vt in version_dates:
-            dicts.append({'version': vt[0], 'date': vt[1]})
-        return jsonify(dicts)
+        return jsonify(get_versions(session, endpoint_id))
 
 
 @blueprint.route('/api/multi_version', methods=['POST'])
@@ -112,7 +108,7 @@ def version_ip(endpoint_id):
     post_to_back_if_telemetry_enabled(**{'name': f'version_ip/{endpoint_id}'})
     data = json.loads(request.data)['data']
     versions = data['versions']
-    ips = data['ip']
+    ips = data['ips']
 
     with session_scope() as session:
         return jsonify(get_version_ip_data(session, endpoint_id, versions, ips))
