@@ -10,8 +10,4 @@ def get_color(hash):
     :param hash: the string that is translated into a color
     :return: a color (as string)
     """
-    if hash in config.colors:
-        rgb = re.findall(r'\d+', config.colors[hash])
-    else:
-        rgb = ColorHash(hash).rgb
     return 'rgb({0}, {1}, {2})'.format(rgb[0], rgb[1], rgb[2])
