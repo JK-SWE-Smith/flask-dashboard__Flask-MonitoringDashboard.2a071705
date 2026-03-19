@@ -82,8 +82,23 @@ def get_two_columns_grouped(session, column, *where):
     :param column: column that is used for the grouping (together with the Request.version)
     :param where: additional where clause
     """
-    result = (
-        session.query(column, Request.version_requested, Request.duration).filter(*where).all()
-    )
-    result = [((g, v), t) for g, v, t in result]
-    return group_result(result, median)
+    result = session.query(column, Request.version, Request.duration).filter(*where).order_by(column, Request.version).all()
+    return group_result_two_columns(result, median)
+
+
+def group_result_two_columns(result, func):
+    """
+    :param result: A list of rows from the database: e.g. [(key1, key2, data1), (key1, key2, data2)]
+    :param func: the function to reduce the data e.g. func=median
+    :return: the data that is reduced. e.g. [((key1, key2), (data1+data2)/2)]
+    """
+    data = {}
+    for col_val, version, value in result:
+        key = (col_val, version)
+        if key in data.keys():
+            data[key].append(value)
+        else:
+            data[key] = [value]
+    for key in data:
+        data[key] = func(data[key])
+    return data.items()
