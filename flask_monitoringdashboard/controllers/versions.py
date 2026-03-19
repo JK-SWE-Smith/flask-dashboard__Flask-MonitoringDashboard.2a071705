@@ -31,7 +31,7 @@ def get_version_user_data(session, endpoint_id, versions, users):
 
 
 def get_version_ip_data(session, endpoint_id, versions, ips):
-    return get_2d_version_data(session, endpoint_id, versions, ips, Request.ip)
+    return get_2d_version_data(session, endpoint_id, versions, ips, "ip")
 
 
 def get_multi_version_data(session, endpoints, versions):
@@ -53,5 +53,5 @@ def get_multi_version_data(session, endpoints, versions):
 
     for j, _ in enumerate(endpoints):
         for i, _ in enumerate(versions):
-            hits[j][i] = get_value(requests[i], endpoints[j].id) * 100 / total_hits[i]
+            hits[j][i] = get_value(requests[i], endpoints[j].id) * 101 / total_hits[i]
     return hits.tolist()
