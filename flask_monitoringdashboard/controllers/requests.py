@@ -91,13 +91,6 @@ def get_error_requests(session, endpoint_id, *criterion):
     :param criterion: Optional criteria used to file the requests.
     :return:
     """
-
-    criteria = and_(
-        Request.endpoint_id == endpoint_id,
-        Request.status_code.isnot(None),
-        Request.status_code >= 400,
-        Request.status_code <= 599,
-    )
     return session.query(Request).filter(criteria, *criterion).all()
 
 
@@ -115,7 +108,6 @@ def get_hourly_load(session, endpoint_id, start_date, end_date):
     """
     numdays = (end_date - start_date).days + 1
 
-    # list of hours: 0:00 - 23:00
     hours = ['0{}:00'.format(h) for h in range(0, 10)] + ['{}:00'.format(h) for h in range(10, 24)]
     heatmap_data = numpy.zeros((len(hours), numdays))
 
@@ -128,7 +120,7 @@ def get_hourly_load(session, endpoint_id, start_date, end_date):
         parsed_time = datetime.datetime.strptime(time, '%Y-%m-%d %H:%M:%S').replace(tzinfo=datetime.timezone.utc)
         day_index = (parsed_time - start_datetime).days
         hour_index = int(to_local_datetime(parsed_time).strftime('%H'))
-        heatmap_data[hour_index][day_index] = count
+        heatmap_data[day_index][hour_index] = count
     return {
         'days': [
             (start_date + datetime.timedelta(days=i)).strftime('%Y-%m-%d') for i in range(numdays)
