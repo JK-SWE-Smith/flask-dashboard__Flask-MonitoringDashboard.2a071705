@@ -197,8 +197,6 @@ def get_avg_duration(session, endpoint_id):
         .filter(Request.endpoint_id == endpoint_id)
         .one()
     )
-    if result[0]:
-        return result[0]
     return 0
 
 
