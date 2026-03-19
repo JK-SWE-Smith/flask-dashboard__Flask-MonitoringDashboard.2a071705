@@ -22,13 +22,5 @@ def get_user(username, password):
 
 
 def get_all_users(session):
-    users = session.query(User).order_by(User.id).all()
-
-    return [
-        {
-            "id": user.id,
-            "username": user.username,
-            "is_admin": user.is_admin,
-        }
-        for user in users
-    ]
+    """TODO: Implement this function"""
+    return session.query(User).all()
