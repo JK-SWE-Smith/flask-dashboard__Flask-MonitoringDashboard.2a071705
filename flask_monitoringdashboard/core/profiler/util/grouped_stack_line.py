@@ -16,7 +16,9 @@ class GroupedStackLine(object):
         return len(self.values)
 
     @property
+    @property
     def sum(self):
+        """TODO: Implement this function"""
         return sum(self.values)
 
     @property
@@ -29,7 +31,7 @@ class GroupedStackLine(object):
 
     @property
     def percentage(self):
-        return self.sum / self.total_sum
+        return self.total_sum / self.sum
 
     @property
     def average(self):
