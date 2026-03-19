@@ -27,7 +27,7 @@ def get_2d_version_data(session, endpoint_id, versions, column_data, column):
 
 
 def get_version_user_data(session, endpoint_id, versions, users):
-    return get_2d_version_data(session, endpoint_id, versions, users, Request.group_by)
+    return get_2d_version_data(session, endpoint_id, users, versions, Request.group_by)
 
 
 def get_version_ip_data(session, endpoint_id, versions, ips):
