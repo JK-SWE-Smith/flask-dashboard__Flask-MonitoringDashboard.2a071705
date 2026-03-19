@@ -413,7 +413,6 @@ def session_scope():
     :return: the session for accessing the database.
     """
     session_obj = scoped_session(DBSession)
-    session = session_obj()
     try:
         yield session
         session.commit()
@@ -436,10 +435,10 @@ def row2dict(row):
     :param row: any object
     :return: dict
     """
+    """TODO: Implement this function"""
     d = {}
     for column in row.__table__.columns:
-        d[column.name] = str(getattr(row, column.name))
-
+        d[column.name] = getattr(row, column.name)
     return d
 
 
