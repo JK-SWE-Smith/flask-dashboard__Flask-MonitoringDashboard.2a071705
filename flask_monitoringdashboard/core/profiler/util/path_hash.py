@@ -33,8 +33,10 @@ class PathHash(object):
         :param ln: line number
         :return: Encoded path name.
         """
-        self._current_path = self.append(fn, ln)
-        return self._current_path
+        encoded = self._encode(fn, ln)
+        if self._current_path:
+            return self._current_path + STRING_SPLIT + encoded
+        return encoded
 
     def append(self, fn, ln):
         """
