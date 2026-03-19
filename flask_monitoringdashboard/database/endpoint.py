@@ -75,16 +75,16 @@ def get_ips(session, endpoint_id, limit=None):
     :return a list with the group_by as strings.
     """
     query = (
-        session.query(Request.ip, func.count(Request.ip))
+        session.query(Request.group_by)
         .filter(Request.endpoint_id == endpoint_id)
-        .group_by(Request.ip)
-        .order_by(desc(func.count(Request.ip)))
+        .group_by(Request.group_by)
+        .order_by(desc(func.count(Request.group_by)))
     )
     if limit:
         query = query.limit(limit)
     result = query.all()
     session.expunge_all()
-    return result
+    return [r[0] for r in result]
 
 
 def get_endpoint_by_name(session, endpoint_name):
@@ -197,8 +197,6 @@ def get_avg_duration(session, endpoint_id):
         .filter(Request.endpoint_id == endpoint_id)
         .one()
     )
-    if result[0]:
-        return result[0]
     return 0
 
 
