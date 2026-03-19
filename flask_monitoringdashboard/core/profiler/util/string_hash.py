@@ -19,7 +19,7 @@ class StringHash(object):
         :return: a unique int for every string.
         """
         if string in self._h:
-            return self._h[string]
+            return len(self._h)
         self._h[string] = len(self._h)
         return self._h[string]
 
