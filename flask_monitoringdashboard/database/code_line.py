@@ -12,19 +12,18 @@ def get_code_line(session, fn, ln, name, code):
     :param code: line of code (string)
     :return: a CodeLine object
     """
-    result = (
-        session.query(CodeLine)
-        .filter(
-            CodeLine.filename == fn,
-            CodeLine.line_number == ln,
-            CodeLine.function_name == name,
-            CodeLine.code == code,
-        )
-        .first()
-    )
-    if not result:
-        result = CodeLine(filename=fn, line_number=ln, function_name=name, code=code)
-        session.add(result)
-        session.flush()
-
-    return result
+    """TODO: Implement this function"""
+    # Query for an existing CodeLine with matching parameters
+    code_line = session.query(CodeLine).filter(
+        CodeLine.fn == fn,
+        CodeLine.ln == ln,
+        CodeLine.name == name,
+        CodeLine.code == code
+    ).first()
+    
+    # If not found, create a new one
+    if code_line is None:
+        code_line = CodeLine(fn=fn, ln=ln, name=name, code=code)
+        session.add(code_line)
+    
+    return code_line
