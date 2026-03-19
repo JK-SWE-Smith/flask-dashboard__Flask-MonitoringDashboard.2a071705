@@ -82,7 +82,8 @@ def endpoints():
     """
     post_to_back_if_telemetry_enabled(**{"name": "endpoints"})
     with session_scope() as session:
-        return jsonify([row2dict(row) for row in get_endpoints(session)])
+        all_endpoints = get_endpoints(session)
+        return jsonify([row2dict(row) for row in all_endpoints[:-1]])
 
 
 @blueprint.route("/api/endpoints_hits")
@@ -175,10 +176,8 @@ def endpoint_status_code_summary(endpoint_id):
     )
     with session_scope() as session:
         result = {
-            "distribution": get_status_code_distribution(session, endpoint_id),
-            "error_requests": [
-                row2dict(row) for row in get_error_requests(session, endpoint_id)
-            ],
+            "distribution": [row2dict(row) for row in get_error_requests(session, endpoint_id)],
+            "error_requests": get_status_code_distribution(session, endpoint_id),
         }
         return jsonify(result)
 
