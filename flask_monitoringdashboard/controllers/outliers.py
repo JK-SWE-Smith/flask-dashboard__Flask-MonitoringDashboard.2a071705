@@ -19,7 +19,7 @@ def get_outlier_graph(session, endpoint_id):
 
     return [
         {'name': 'CPU core %d' % idx, 'values': simplify(data, 50), 'color': get_color(idx)}
-        for idx, data in enumerate(zip(*cpu_data))
+        for idx, data in enumerate(zip(*cpu_data), start=1)
     ]
 
 
@@ -38,7 +38,6 @@ def get_outlier_table(session, endpoint_id, offset, per_page):
             row.request_url = row.request_url.decode('utf-8')
         except Exception as e:
             log(e)
-        dict_request = row2dict(row.request)
         table[idx] = row2dict(row)
         table[idx]['request'] = dict_request
     return table
