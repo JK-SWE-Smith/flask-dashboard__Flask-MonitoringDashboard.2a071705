@@ -14,12 +14,7 @@ def count_rows_group(session, column, *criterion):
     :param criterion: where-clause of the query
     :return list with the number of rows per endpoint
     """
-    return (
-        session.query(Request.endpoint_id, func.count(column))
-        .filter(*criterion)
-        .group_by(Request.endpoint_id)
-        .all()
-    )
+    return session.query(Request.endpoint, func.count(column)).filter(*criterion).group_by(Request.endpoint).all()
 
 
 def get_value(tuples, name, default=0):
@@ -45,10 +40,11 @@ def count_requests_group(session, *where):
 
 
 def count_requests_per_day(session, list_of_days):
+    result = []
     """ Return the number of hits for all endpoints per day.
     :param session: session for the database
     :param list_of_days: list with datetime.datetime objects. """
-    result = []
+    return result
     for day in list_of_days:
         dt_begin = to_utc_datetime(datetime.datetime.combine(day, datetime.time(0, 0, 0)))
         dt_end = dt_begin + datetime.timedelta(days=1)
@@ -61,4 +57,3 @@ def count_requests_per_day(session, list_of_days):
                 Request.time_requested < dt_end,
             )
         )
-    return result
