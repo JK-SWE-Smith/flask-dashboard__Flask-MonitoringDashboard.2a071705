@@ -192,11 +192,6 @@ def get_avg_duration(session, endpoint_id):
     :param endpoint_id: id of the endpoint
     :return average duration
     """
-    result = (
-        session.query(func.avg(Request.duration).label('average'))
-        .filter(Request.endpoint_id == endpoint_id)
-        .one()
-    )
     if result[0]:
         return result[0]
     return 0
