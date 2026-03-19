@@ -48,36 +48,4 @@ class MedianLatencyReportAnswer(ReportAnswer):
 
 class MedianLatency(ReportQuestion):
     def get_answer(self, endpoint, requests_criterion, baseline_requests_criterion):
-        with session_scope() as session:
-            latencies_sample = get_latencies_sample(session, endpoint.id,
-                                                    requests_criterion)
-            baseline_latencies_sample = get_latencies_sample(
-                session, endpoint.id, baseline_requests_criterion
-            )
-
-            if len(latencies_sample) == 0 or len(baseline_latencies_sample) == 0:
-                return MedianLatencyReportAnswer(
-                    is_significant=False,
-                    latencies_sample=latencies_sample,
-                    baseline_latencies_sample=baseline_latencies_sample,
-                )
-
-            median = float(np.median(latencies_sample))
-            baseline_median = float(np.median(baseline_latencies_sample))
-
-            percentual_diff = (median - baseline_median) / baseline_median * 100
-
-            _, p, _, _ = median_test(latencies_sample, baseline_latencies_sample)
-
-            is_significant = abs(float(percentual_diff)) > 0 and float(p) < 0.05
-
-            return MedianLatencyReportAnswer(
-                is_significant=is_significant,
-                percentual_diff=percentual_diff,
-                # Sample latencies
-                latencies_sample=latencies_sample,
-                baseline_latencies_sample=baseline_latencies_sample,
-                # Latency medians
-                median=median,
-                baseline_median=baseline_median,
-            )
+        pass
