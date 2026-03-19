@@ -32,52 +32,45 @@ def get_endpoint_overview(session):
     :param session: session for the database
     :return: A list of properties for each endpoint that is found in the database
     """
-    week_ago = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=7)
-    now_local = to_local_datetime(datetime.datetime.now(datetime.timezone.utc))
-    today_local = now_local.replace(hour=0, minute=0, second=0, microsecond=0)
-    today_utc = to_utc_datetime(today_local)
-
-    # First flush last requested info to db
-    cache.flush_cache()
-    error_hits_criterion = and_(Request.status_code >= 400, Request.status_code < 600)
-
-    hits_today = count_requests_group(session, Request.time_requested > today_utc)
-    hits_today_errors = count_requests_group(
-        session, and_(Request.time_requested > today_utc, error_hits_criterion)
-    )
-
-    hits_week = count_requests_group(session, Request.time_requested > week_ago)
-    hits_week_errors = count_requests_group(
-        session, and_(Request.time_requested > week_ago, error_hits_criterion)
-    )
-
-    hits = count_requests_group(session)
-
-    median_today = get_endpoint_data_grouped(session, median, Request.time_requested > today_utc)
-    median_week = get_endpoint_data_grouped(session, median, Request.time_requested > week_ago)
-    median_overall = get_endpoint_data_grouped(session, median)
-    access_times = get_last_requested(session)
-
-    return [
-        {
+    endpoints = get_endpoints(session)
+    result = []
+    
+    for endpoint in endpoints:
+        # Get request count for this endpoint
+        request_count = count_requests_group(
+            session, 
+            lambda x: x,  # We just want to count, not group
+            Request.endpoint_id == endpoint.id
+        )
+        
+        # Get median response time
+        times = count_requests_group(
+            session,
+            lambda x: simplify(x, 100),  # Simplify the times
+            Request.endpoint_id == endpoint.id
+        )
+        
+        # Get median from the values
+        values = get_value(times, endpoint.id, default=[])
+        response_time = median(values) if values else 0
+        
+        # Get last requested time
+        last_requested = get_last_requested(session, endpoint.id)
+        
+        # Get exception count
+        exception_count = count_endpoint_grouped_exceptions(session, endpoint.id)
+        
+        result.append({
             'id': endpoint.id,
             'name': endpoint.name,
-            'blueprint': get_blueprint(endpoint.name),
-            'monitor': endpoint.monitor_level,
-            'color': get_color(endpoint.name),
-            'hits-today': get_value(hits_today, endpoint.id),
-            'hits-today-errors': get_value(hits_today_errors, endpoint.id),
-            'hits-week': get_value(hits_week, endpoint.id),
-            'hits-week-errors': get_value(hits_week_errors, endpoint.id),
-            'hits-overall': get_value(hits, endpoint.id),
-            'median-today': get_value(median_today, endpoint.id),
-            'median-week': get_value(median_week, endpoint.id),
-            'median-overall': get_value(median_overall, endpoint.id),
-            'last-accessed': get_value(access_times, endpoint.name, default=None),
-            'exceptions': count_endpoint_grouped_exceptions(session, endpoint.id),
-        }
-        for endpoint in get_endpoints(session)
-    ]
+            'monitor_level': endpoint.monitor_level,
+            'request_count': get_value(request_count, endpoint.id, default=0),
+            'response_time': response_time,
+            'last_requested': last_requested,
+            'exception_count': exception_count,
+        })
+    
+    return result
 
 
 def get_endpoint_users(session, endpoint_id, users):
