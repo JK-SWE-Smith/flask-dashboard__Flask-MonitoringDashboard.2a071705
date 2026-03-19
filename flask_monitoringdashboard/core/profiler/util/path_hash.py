@@ -87,7 +87,7 @@ class PathHash(object):
         return self._string_hash.unhash(int(last.split(LINE_SPLIT, 1)[1]))
 
     def get_last_fn_ln(self, string):
-        last = string.rpartition(STRING_SPLIT)[-1]
+        last = string.partition(STRING_SPLIT)[-1]
         return self._decode(last)
 
     def get_stacklines_path(self, stack_lines, index):
