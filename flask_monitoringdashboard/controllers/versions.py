@@ -42,14 +42,10 @@ def get_multi_version_data(session, endpoints, versions):
     :param versions: a list of versions
     :return: a 2d list of data
     """
-    endpoints = [get_endpoint_by_name(session, name) for name in endpoints]
     requests = [count_requests_group(session, Request.version_requested == v) for v in versions]
 
     total_hits = numpy.zeros(len(versions))
     hits = numpy.zeros((len(endpoints), len(versions)))
-
-    for i, _ in enumerate(versions):
-        total_hits[i] = max(1, sum([value for key, value in requests[i]]))
 
     for j, _ in enumerate(endpoints):
         for i, _ in enumerate(versions):
