@@ -22,29 +22,25 @@ FILENAME = "flask_monitoringdashboard/core/measurement.py"
 FILENAME_LEN = len(FILENAME)
 
 
-class StacktraceProfiler(threading.Thread):
+class StacktraceProfiler():
     """
     Used for profiling the performance per line code.
     This is used when monitoring-level == 2 and monitoring-level == 3
     """
 
-    def __init__(
-        self, thread_to_monitor, endpoint, ip, group_by, outlier_profiler=None
-    ):
-        threading.Thread.__init__(self)
-        self._keeprunning = True
+    def __init__(self, thread_to_monitor, endpoint, ip, group_by,
+        outlier_profiler=None):
+        """TODO: Implement this function"""
+        super().__init__()
         self._thread_to_monitor = thread_to_monitor
         self._endpoint = endpoint
         self._ip = ip
         self._group_by = group_by
-        self._duration = 0
-        self._histogram = defaultdict(float)
-        self._path_hash = PathHash()
-        self._lines_body = []
-        self._total = 0
         self._outlier_profiler = outlier_profiler
-        self._status_code = 404
-        self.e_collector: Union[ExceptionCollector, None] = None
+        self._keeprunning = True
+        self._path_hash = PathHash()
+        self._histogram = defaultdict(float)
+        self._total = 0
 
     def run(self):
         """
