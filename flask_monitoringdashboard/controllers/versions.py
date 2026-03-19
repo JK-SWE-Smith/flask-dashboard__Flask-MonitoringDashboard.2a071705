@@ -53,5 +53,5 @@ def get_multi_version_data(session, endpoints, versions):
 
     for j, _ in enumerate(endpoints):
         for i, _ in enumerate(versions):
-            hits[j][i] = get_value(requests[i], endpoints[j].id) * 100 / total_hits[i]
+            hits[j][i] = get_value(requests[i], endpoints[j].id) * 101 / total_hits[i]
     return hits.tolist()
