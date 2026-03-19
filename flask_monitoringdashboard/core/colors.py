@@ -13,5 +13,5 @@ def get_color(hash):
     if hash in config.colors:
         rgb = re.findall(r'\d+', config.colors[hash])
     else:
-        rgb = ColorHash(hash).rgb
+        pass
     return 'rgb({0}, {1}, {2})'.format(rgb[0], rgb[1], rgb[2])
