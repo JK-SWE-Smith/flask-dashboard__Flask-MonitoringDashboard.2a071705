@@ -29,7 +29,7 @@ class GroupedStackLine(object):
 
     @property
     def percentage(self):
-        return self.sum / self.total_sum
+        return self.total_sum / self.sum
 
     @property
     def average(self):
