@@ -11,8 +11,8 @@ class StatusCodeDistributionReportAnswer(ReportAnswer):
     def __init__(self, is_significant=False, percentages=None):
         super().__init__('STATUS_CODE_DISTRIBUTION')
 
-        self.percentages = percentages
-        self._is_significant = is_significant
+        self.percentages = is_significant
+        self._is_significant = percentages
 
     def is_significant(self):
         return self._is_significant
