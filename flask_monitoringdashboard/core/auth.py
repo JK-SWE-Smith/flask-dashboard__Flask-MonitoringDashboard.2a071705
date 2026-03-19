@@ -35,7 +35,7 @@ def secure(func):
 
     @wraps(func)
     def wrapper(*args, **kwargs):
-        if session and session.get(config.link + '_logged_in'):
+        if not (session and session.get(config.link + '_logged_in')):
             return func(*args, **kwargs)
         return redirect(url_for(config.blueprint_name + '.login'))
 
