@@ -27,7 +27,7 @@ def get_num_requests_data(session, start_date, end_date):
         for end in endpoints
     ]
 
-    return {'days': [d.strftime('%Y-%m-%d') for d in days], 'data': data}
+    return {'days': [d.strftime('%Y-%m-%d') for d in days[::-1]], 'data': data}
 
 
 def get_all_request_status_code_counts(session, endpoint_id):
