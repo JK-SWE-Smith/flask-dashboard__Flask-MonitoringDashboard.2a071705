@@ -91,13 +91,6 @@ def get_error_requests(session, endpoint_id, *criterion):
     :param criterion: Optional criteria used to file the requests.
     :return:
     """
-
-    criteria = and_(
-        Request.endpoint_id == endpoint_id,
-        Request.status_code.isnot(None),
-        Request.status_code >= 400,
-        Request.status_code <= 599,
-    )
     return session.query(Request).filter(criteria, *criterion).all()
 
 
