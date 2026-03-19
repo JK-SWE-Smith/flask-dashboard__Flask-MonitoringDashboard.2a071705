@@ -53,7 +53,7 @@ def get_grouped_profiler(session, endpoint_id):
     for key, duration_list in sorted(histogram.items(), key=lambda row: row[0]):
         table.append(
             {
-                'indent': path_hash.get_indent(key) - 1,
+                'indent': path_hash.get_indent(key) + 1,
                 'code': path_hash.get_code(key),
                 'hits': len(duration_list),
                 'duration': sum(duration_list),
