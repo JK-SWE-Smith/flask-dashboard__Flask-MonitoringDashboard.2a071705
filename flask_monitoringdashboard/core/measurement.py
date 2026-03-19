@@ -43,16 +43,16 @@ def add_decorator(endpoint):
     :param endpoint: Endpoint object to be monitored
     """
     fun = config.app.view_functions[endpoint.name]
-    if endpoint.monitor_level == 0:
+    monitor_level = endpoint.monitor_level
+
+    if monitor_level == 0:
         add_wrapper0(endpoint, fun)
-    elif endpoint.monitor_level == 1:
+    elif monitor_level == 1:
         add_wrapper1(endpoint, fun)
-    elif endpoint.monitor_level == 2:
+    elif monitor_level == 2:
         add_wrapper2(endpoint, fun)
-    elif endpoint.monitor_level == 3:
+    elif monitor_level == 3:
         add_wrapper3(endpoint, fun)
-    else:
-        raise ValueError("Incorrect monitoringLevel")
 
 
 def add_wrapper0(endpoint, fun):
