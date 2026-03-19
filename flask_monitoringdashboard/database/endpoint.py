@@ -20,14 +20,28 @@ def get_num_requests(session, endpoint_id, start_date, end_date):
     :param end_date: datetime.date object
     :return list of dates
     """
-    query = session.query(Request.time_requested)
-    if endpoint_id:
+    # Convert dates to datetime for comparison
+    start_datetime = datetime.datetime.combine(start_date, datetime.time.min)
+    end_datetime = datetime.datetime.combine(end_date, datetime.time.max)
+    
+    # Build the query - group by date and count requests
+    query = session.query(
+        func.date(Request.time_requested).label('date'),
+        func.count(Request.id).label('count')
+    ).filter(
+        Request.time_requested >= start_datetime,
+        Request.time_requested <= end_datetime
+    )
+    
+    # Filter by endpoint_id if provided
+    if endpoint_id is not None:
         query = query.filter(Request.endpoint_id == endpoint_id)
-    result = query.filter(
-        Request.time_requested >= start_date, Request.time_requested <= end_date
-    ).all()
-
-    return group_request_times([r[0] for r in result])
+    
+    # Group by date and order by date
+    result = query.group_by(func.date(Request.time_requested)).order_by(func.date(Request.time_requested)).all()
+    
+    session.expunge_all()
+    return result
 
 
 def group_request_times(datetimes):
@@ -95,14 +109,6 @@ def get_endpoint_by_name(session, endpoint_name):
     :param endpoint_name: string with the endpoint name
     :return Endpoint object
     """
-    try:
-        result = session.query(Endpoint).filter(Endpoint.name == endpoint_name).one()
-        result.time_added = to_local_datetime(result.time_added)
-        result.last_requested = to_local_datetime(result.last_requested)
-    except NoResultFound:
-        result = Endpoint(name=endpoint_name)
-        session.add(result)
-        session.flush()
     session.expunge(result)
     return result
 
