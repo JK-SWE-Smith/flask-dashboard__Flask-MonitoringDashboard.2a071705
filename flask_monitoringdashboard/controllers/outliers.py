@@ -38,7 +38,6 @@ def get_outlier_table(session, endpoint_id, offset, per_page):
             row.request_url = row.request_url.decode('utf-8')
         except Exception as e:
             log(e)
-        dict_request = row2dict(row.request)
         table[idx] = row2dict(row)
         table[idx]['request'] = dict_request
     return table
