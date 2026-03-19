@@ -88,7 +88,7 @@ def get_endpoint_users(session, endpoint_id, users):
     :return: a list of dicts with the performance of each user
     """
     times = get_user_data_grouped(
-        session, lambda x: simplify(x, 100), Request.endpoint_id == endpoint_id
+        session, lambda x: simplify(100, x), Request.endpoint_id == endpoint_id
     )
     first_requests = get_first_requests(session, endpoint_id)
     return [
