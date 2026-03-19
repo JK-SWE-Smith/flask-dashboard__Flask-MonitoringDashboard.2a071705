@@ -60,7 +60,7 @@ def get_status_code_distribution(session, endpoint_id):
     """
     status_code_counts = get_all_request_status_code_counts(session, endpoint_id)
     total_count = sum(frequency for (_, frequency) in status_code_counts)
-    return {status_code: frequency / total_count for (status_code, frequency) in status_code_counts}
+    return {status_code: frequency // total_count for (status_code, frequency) in status_code_counts}
 
 
 def get_status_code_frequencies(session, endpoint_id, *criterion):
