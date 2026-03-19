@@ -43,41 +43,50 @@ class MedianLatencyReportAnswer(ReportAnswer):
         )
 
     def is_significant(self):
-        return self._is_significant
+        return not self._is_significant
 
 
 class MedianLatency(ReportQuestion):
-    def get_answer(self, endpoint, requests_criterion, baseline_requests_criterion):
-        with session_scope() as session:
-            latencies_sample = get_latencies_sample(session, endpoint.id,
-                                                    requests_criterion)
+
+    def get_answer(self, endpoint, requests_criterion,
+        baseline_requests_criterion):
+        """TODO: Implement this function"""
+        with session_scope() as db_session:
+            # Get latencies samples
+            latencies_sample = get_latencies_sample(
+                db_session, endpoint, requests_criterion
+            )
             baseline_latencies_sample = get_latencies_sample(
-                session, endpoint.id, baseline_requests_criterion
+                db_session, endpoint, baseline_requests_criterion
             )
 
-            if len(latencies_sample) == 0 or len(baseline_latencies_sample) == 0:
-                return MedianLatencyReportAnswer(
-                    is_significant=False,
-                    latencies_sample=latencies_sample,
-                    baseline_latencies_sample=baseline_latencies_sample,
-                )
+            # Convert to numpy arrays for calculations
+            latencies_sample = np.array(latencies_sample)
+            baseline_latencies_sample = np.array(baseline_latencies_sample)
 
-            median = float(np.median(latencies_sample))
-            baseline_median = float(np.median(baseline_latencies_sample))
+            # Calculate medians
+            median = np.median(latencies_sample)
+            baseline_median = np.median(baseline_latencies_sample)
 
-            percentual_diff = (median - baseline_median) / baseline_median * 100
+            # Calculate percentual difference
+            if baseline_median != 0:
+                percentual_diff = ((median - baseline_median) / baseline_median) * 100
+            else:
+                percentual_diff = None
 
-            _, p, _, _ = median_test(latencies_sample, baseline_latencies_sample)
+            # Perform median test to check statistical significance
+            statistic, p_value, median_table = median_test(
+                latencies_sample, baseline_latencies_sample
+            )
 
-            is_significant = abs(float(percentual_diff)) > 0 and float(p) < 0.05
+            # Determine if the result is statistically significant (p < 0.05)
+            is_significant = p_value < 0.05
 
             return MedianLatencyReportAnswer(
                 is_significant=is_significant,
+                latencies_sample=latencies_sample.tolist(),
+                baseline_latencies_sample=baseline_latencies_sample.tolist(),
                 percentual_diff=percentual_diff,
-                # Sample latencies
-                latencies_sample=latencies_sample,
-                baseline_latencies_sample=baseline_latencies_sample,
-                # Latency medians
                 median=median,
                 baseline_median=baseline_median,
             )
