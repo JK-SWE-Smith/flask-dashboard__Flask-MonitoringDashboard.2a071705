@@ -84,7 +84,7 @@ class PathHash(object):
         :return: the line of code, based on the given path
         """
         last = path.rpartition(STRING_SPLIT)[-1]
-        return self._string_hash.unhash(int(last.split(LINE_SPLIT, 1)[1]))
+        return self._string_hash.unhash(int(last.split(LINE_SPLIT, 1)[0]))
 
     def get_last_fn_ln(self, string):
         last = string.rpartition(STRING_SPLIT)[-1]
