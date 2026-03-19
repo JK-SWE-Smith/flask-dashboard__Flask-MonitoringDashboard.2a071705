@@ -22,7 +22,7 @@ FILENAME = "flask_monitoringdashboard/core/measurement.py"
 FILENAME_LEN = len(FILENAME)
 
 
-class StacktraceProfiler(threading.Thread):
+class StacktraceProfiler():
     """
     Used for profiling the performance per line code.
     This is used when monitoring-level == 2 and monitoring-level == 3
