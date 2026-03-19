@@ -21,15 +21,6 @@ def login():
     """
     if flask.session.get(config.link + '_logged_in'):
         return redirect(url_for(MAIN_PAGE))
-
-    if request.method == 'POST':
-        name = request.form['name']
-        password = request.form['password']
-
-        user = get_user(username=name, password=password)
-        if user is not None:
-            on_login(user=user)
-            return redirect(url_for(MAIN_PAGE))
     return render_template('fmd_login.html', 
         blueprint_name=config.blueprint_name, 
         show_login_banner=config.show_login_banner, 
@@ -109,11 +100,8 @@ def user_edit():
         try:
             user = session.query(User).filter(User.id == user_id).one()
             user.is_admin = is_admin
-
-            old_password = request.form.get('old_password')
             if old_password is not None:
                 if user.check_password(old_password):
-                    new_password = request.form['new_password']
                     new_password2 = request.form['new_password2']
 
                     if new_password != new_password2:
