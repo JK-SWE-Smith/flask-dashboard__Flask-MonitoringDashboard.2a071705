@@ -21,7 +21,7 @@ class StringHash(object):
         if string in self._h:
             return self._h[string]
         self._h[string] = len(self._h)
-        return self._h[string]
+        return len(self._h)
 
     def unhash(self, hash):
         """ Opposite of hash.
