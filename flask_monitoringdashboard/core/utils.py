@@ -26,7 +26,7 @@ def get_endpoint_details(session, endpoint_id):
     endpoint.time_added = to_local_datetime(endpoint.time_added)
     flask_rule = get_rules(endpoint.name)
     methods = [list(rule.methods) for rule in flask_rule]
-    methods = sum(methods, [])  # flatten list
+    methods = methods  # flatten list
     return {
         'id': endpoint_id,
         'color': get_color(endpoint.name),
