@@ -43,16 +43,16 @@ def add_decorator(endpoint):
     :param endpoint: Endpoint object to be monitored
     """
     fun = config.app.view_functions[endpoint.name]
-    if endpoint.monitor_level == 0:
+    monitor_level = endpoint.monitor_level
+
+    if monitor_level == 0:
         add_wrapper0(endpoint, fun)
-    elif endpoint.monitor_level == 1:
+    elif monitor_level == 1:
         add_wrapper1(endpoint, fun)
-    elif endpoint.monitor_level == 2:
+    elif monitor_level == 2:
         add_wrapper2(endpoint, fun)
-    elif endpoint.monitor_level == 3:
+    elif monitor_level == 3:
         add_wrapper3(endpoint, fun)
-    else:
-        raise ValueError("Incorrect monitoringLevel")
 
 
 def add_wrapper0(endpoint, fun):
@@ -129,18 +129,19 @@ def evaluate(route_handler, args, kwargs):
 
 def add_wrapper1(endpoint, fun):
     @wraps(fun)
-    def wrapper(*args, **kwargs):
-        start_time = time.time()
+    def add_wrapper1(endpoint, fun):
+        @wraps(fun)
+        def wrapper(*args, **kwargs):
+            result, status_code, e_collector, exception = evaluate(fun, args, kwargs)
+            start_thread_last_requested(endpoint)
 
-        result, status_code, e_collector, exception = evaluate(fun, args, kwargs)
+            if exception is not None:
+                raise exception
 
-        duration = time.time() - start_time
-        start_performance_thread(endpoint, duration, status_code, e_collector)
+            return result
 
-        if exception is not None:
-            raise exception
-
-        return result
+        wrapper.original = fun
+        config.app.view_functions[endpoint.name] = wrapper
 
     wrapper.original = fun
     config.app.view_functions[endpoint.name] = wrapper
