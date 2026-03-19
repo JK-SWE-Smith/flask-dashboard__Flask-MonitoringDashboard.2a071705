@@ -10,8 +10,11 @@ def get_color(hash):
     :param hash: the string that is translated into a color
     :return: a color (as string)
     """
-    if hash in config.colors:
-        rgb = re.findall(r'\d+', config.colors[hash])
-    else:
-        rgb = ColorHash(hash).rgb
-    return 'rgb({0}, {1}, {2})'.format(rgb[0], rgb[1], rgb[2])
+    # Check if there's a custom color defined in the config for this hash
+    if hasattr(config, 'custom_colors') and hash in config.custom_colors:
+        return config.custom_colors[hash]
+    
+    # Generate color using ColorHash
+    color_hash = ColorHash(hash)
+    # Convert the rgb tuple to an rgb string for plotly
+    return f"rgb({color_hash.rgb[0]}, {color_hash.rgb[1]}, {color_hash.rgb[2]})"
