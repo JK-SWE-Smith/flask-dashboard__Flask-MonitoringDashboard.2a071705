@@ -40,7 +40,7 @@ def deploy_config():
     return jsonify(
         {
             'database_name': config.database_name,
-            'outlier_detection_constant': config.outlier_detection_constant,
+            'outlier_detection_constant': config.outlier_constant,
             'timezone': str(config.timezone),
             'colors': config.colors,
         }
