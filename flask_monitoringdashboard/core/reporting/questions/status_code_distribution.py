@@ -15,7 +15,7 @@ class StatusCodeDistributionReportAnswer(ReportAnswer):
         self._is_significant = is_significant
 
     def is_significant(self):
-        return self._is_significant
+        return not self._is_significant
 
     def meta(self):
         return dict(percentages=self.percentages)
