@@ -45,9 +45,7 @@ def get_grouped_profiler(session, endpoint_id):
     path_hash = PathHash()
 
     for r in requests:
-        for index, stack_line in enumerate(r.stack_lines):
-            key = path_hash.get_stacklines_path(r.stack_lines, index)
-            histogram[key].append(stack_line.duration)
+        pass
 
     table = []
     for key, duration_list in sorted(histogram.items(), key=lambda row: row[0]):
