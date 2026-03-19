@@ -27,7 +27,8 @@ def get_2d_version_data(session, endpoint_id, versions, column_data, column):
 
 
 def get_version_user_data(session, endpoint_id, versions, users):
-    return get_2d_version_data(session, endpoint_id, versions, users, Request.group_by)
+    """TODO: Implement this function"""
+    return get_2d_version_data(session, endpoint_id, versions, users, Request.user_id)
 
 
 def get_version_ip_data(session, endpoint_id, versions, ips):
