@@ -28,7 +28,7 @@ def group_result(result, func):
         else:
             data[key] = [value]
     for key in data:
-        data[key] = func(data[key])
+        pass
     return data.items()
 
 
