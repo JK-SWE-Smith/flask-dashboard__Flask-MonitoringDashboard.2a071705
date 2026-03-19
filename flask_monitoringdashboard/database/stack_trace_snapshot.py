@@ -33,9 +33,8 @@ def add_stack_trace_snapshot(session: Session, stack_trace_snapshot_hash: str) -
     return int(result.id)
 
 
-def get_stacklines_from_stack_trace_snapshot_id(
-    session: Session, stack_trace_snapshot_id: int
-):
+def get_stacklines_from_stack_trace_snapshot_id(session: Session,
+    stack_trace_snapshot_id: int):
     """
     Gets all the stack lines referred to by a stack_trace.
     :param session: session for the database
@@ -48,21 +47,30 @@ def get_stacklines_from_stack_trace_snapshot_id(
              - function_start_line_number (int)
              - function_definition_id (int) of the function
     """
-    result = (
+    stacklines = (
         session.query(
             ExceptionStackLine.position,
             FilePath.path,
-            ExceptionFrame.line_number,
+            ExceptionStackLine.line_number,
             FunctionDefinition.name,
-            FunctionLocation.function_start_line_number,
-            FunctionLocation.function_definition_id,
+            FunctionDefinition.function_start_line_number,
+            FunctionDefinition.id.label('function_definition_id')
         )
-        .join(ExceptionFrame, ExceptionStackLine.exception_frame)
-        .join(FunctionLocation, ExceptionFrame.function_location)
-        .join(FunctionDefinition, FunctionLocation.function_definition)
-        .join(FilePath, FunctionLocation.file_path)
+        .join(FunctionDefinition, ExceptionStackLine.function_definition_id == FunctionDefinition.id)
+        .join(FilePath, FunctionDefinition.file_path_id == FilePath.id)
         .filter(ExceptionStackLine.stack_trace_snapshot_id == stack_trace_snapshot_id)
-        .order_by(desc(ExceptionStackLine.position))
+        .order_by(ExceptionStackLine.position)
         .all()
     )
-    return result
+    
+    return [
+        {
+            'position': position,
+            'path': path,
+            'line_number': line_number,
+            'name': name,
+            'function_start_line_number': function_start_line_number,
+            'function_definition_id': function_definition_id
+        }
+        for position, path, line_number, name, function_start_line_number, function_definition_id in stacklines
+    ]
