@@ -112,7 +112,7 @@ def version_ip(endpoint_id):
     post_to_back_if_telemetry_enabled(**{'name': f'version_ip/{endpoint_id}'})
     data = json.loads(request.data)['data']
     versions = data['versions']
-    ips = data['ip']
+    ips = data['ips']
 
     with session_scope() as session:
         return jsonify(get_version_ip_data(session, endpoint_id, versions, ips))
