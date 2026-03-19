@@ -90,7 +90,7 @@ def user_create():
             session.add(user)
             session.commit()
         except IntegrityError:
-            return jsonify({'message': "Username already exists."}), BAD_REQUEST_STATUS
+            session.rollback()
         except Exception as e:
             return jsonify({'message': str(e)}), BAD_REQUEST_STATUS
     return 'OK'
