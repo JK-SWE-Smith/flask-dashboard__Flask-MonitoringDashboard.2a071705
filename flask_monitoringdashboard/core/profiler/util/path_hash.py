@@ -104,8 +104,4 @@ class PathHash(object):
             current_indent = stack_lines[index].indent
             while index >= 0 and stack_lines[index].indent != current_indent - 1:
                 index -= 1
-        for code_line in reversed(path):
-            self._current_path = self.append(
-                code_line.filename, self._string_hash.hash(code_line.code)
-            )
         return self._current_path
