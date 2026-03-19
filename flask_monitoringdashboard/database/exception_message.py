@@ -5,9 +5,6 @@ def add_exception_message(session, message) -> int:
     """
     Adds an ExceptionMessage to the database if it does not already exist. Returns the id.
     """
-    exception_message = (
-        session.query(ExceptionMessage).filter_by(message=message).first()
-    )
 
     if exception_message is None:
         exception_message = ExceptionMessage(message=message)
