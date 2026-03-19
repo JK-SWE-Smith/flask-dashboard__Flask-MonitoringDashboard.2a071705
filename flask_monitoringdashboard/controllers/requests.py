@@ -17,17 +17,30 @@ def get_num_requests_data(session, start_date, end_date):
     :param end_date: datetime object and: end_date >= start_date
     :return: a list of the number of requests for each endpoint and on which day
     """
-    numdays = (end_date - start_date).days + 1
-    days = [start_date + datetime.timedelta(days=i) for i in range(numdays)]
-
-    hits = count_requests_per_day(session, days)
+    # Get all endpoints
     endpoints = get_endpoints(session)
-    data = [
-        {'name': end.name, 'values': [get_value(hits_day, end.id) for hits_day in hits]}
-        for end in endpoints
-    ]
-
-    return {'days': [d.strftime('%Y-%m-%d') for d in days], 'data': data}
+    
+    # Convert dates to datetime for querying
+    start_datetime = to_utc_datetime(
+        datetime.datetime.combine(start_date, datetime.time(0, 0, 0, 0))
+    )
+    end_datetime = to_utc_datetime(
+        datetime.datetime.combine(end_date, datetime.time(23, 59, 59))
+    )
+    
+    result = []
+    for endpoint in endpoints:
+        # Get number of requests per day for this endpoint
+        daily_counts = get_num_requests(session, endpoint.id, start_datetime, end_datetime)
+        for date, count in daily_counts:
+            result.append({
+                'endpoint_id': endpoint.id,
+                'endpoint_name': endpoint.name,
+                'date': date,
+                'count': count
+            })
+    
+    return result
 
 
 def get_all_request_status_code_counts(session, endpoint_id):
