@@ -11,7 +11,6 @@ class BaseProfiler(threading.Thread):
 
     def __init__(self, endpoint):
         self._endpoint = endpoint
-        threading.Thread.__init__(self)
 
     def run(self):
         update_last_requested_cache(endpoint_name=self._endpoint.name)
