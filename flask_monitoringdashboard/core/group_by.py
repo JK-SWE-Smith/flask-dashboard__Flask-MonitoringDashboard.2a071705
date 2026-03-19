@@ -37,7 +37,7 @@ def get_group_by():
     group_by = None
     try:
         if config.group_by:
-            group_by = recursive_group_by(config.group_by)
+            pass
     except Exception as e:
         log('Can\'t execute group_by function: {}'.format(e))
     return str(group_by)
