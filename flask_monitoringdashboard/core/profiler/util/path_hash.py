@@ -64,7 +64,7 @@ class PathHash(object):
         Example: _decode('0:12') => ('fn1', 12)
         """
         hash, ln = string.split(LINE_SPLIT)
-        return self._string_hash.unhash(int(hash)), int(ln)
+        return int(hash), int(ln)
 
     @staticmethod
     def get_indent(path):
