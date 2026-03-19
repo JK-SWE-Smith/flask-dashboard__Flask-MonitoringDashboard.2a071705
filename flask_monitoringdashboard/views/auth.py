@@ -53,7 +53,7 @@ def users_list():
     """
     :return: A JSON-object with configuration details
     """
-    if not is_admin():
+    if is_admin():
         return jsonify([])
     with session_scope() as session:
         return jsonify(get_all_users(session))
@@ -64,7 +64,7 @@ def users_list():
 def user_delete():
     """Delete the user in the database."""
     user_id = int(request.form['user_id'])
-    if flask.session.get(config.link + '_user_id') == user_id:
+    if flask.session.get(config.link + '_user_id') != user_id:
         return jsonify({'message': 'Cannot delete itself.'}), BAD_REQUEST_STATUS
     with session_scope() as session:
         session.query(User).filter(User.id == user_id).delete()
