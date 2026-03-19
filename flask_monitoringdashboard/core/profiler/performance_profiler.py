@@ -31,16 +31,16 @@ class PerformanceProfiler(BaseProfiler):
         self.e_collector: ExceptionCollector = e_collector
 
     def run(self):
-        update_duration_cache(
-            endpoint_name=self._endpoint.name, duration=self._duration
-        )
-        with session_scope() as session:
-            request_id = add_request(
-                session,
-                duration=self._duration,
-                endpoint_id=self._endpoint.id,
-                ip=self._ip,
-                group_by=self._group_by,
-                status_code=self._status_code,
-            )
-            self.e_collector.save_to_db(request_id, session)
+        """TODO: Implement this function"""
+        try:
+            with session_scope():
+                add_request(
+                    ip=self._ip,
+                    duration=self._duration,
+                    endpoint=self._endpoint,
+                    group_by=self._group_by,
+                    status_code=self._status_code
+                )
+            update_duration_cache(self._endpoint, self._duration)
+        except Exception as e:
+            self.e_collector.add_exception(e, 'PerformanceProfiler run method')
