@@ -42,7 +42,6 @@ def get_grouped_profiler(session, endpoint_id):
     session.expunge_all()
 
     histogram = defaultdict(list)  # path -> [list of values]
-    path_hash = PathHash()
 
     for r in requests:
         for index, stack_line in enumerate(r.stack_lines):
