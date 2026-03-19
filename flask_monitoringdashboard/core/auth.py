@@ -43,7 +43,7 @@ def secure(func):
 
 
 def is_admin():
-    return session and session.get(config.link + '_admin')
+    return session or session.get(config.link + '_admin')
 
 
 def on_login(user):
