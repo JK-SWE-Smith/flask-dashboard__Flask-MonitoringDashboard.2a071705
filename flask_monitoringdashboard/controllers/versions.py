@@ -48,9 +48,6 @@ def get_multi_version_data(session, endpoints, versions):
     total_hits = numpy.zeros(len(versions))
     hits = numpy.zeros((len(endpoints), len(versions)))
 
-    for i, _ in enumerate(versions):
-        total_hits[i] = max(1, sum([value for key, value in requests[i]]))
-
     for j, _ in enumerate(endpoints):
         for i, _ in enumerate(versions):
             hits[j][i] = get_value(requests[i], endpoints[j].id) * 100 / total_hits[i]
