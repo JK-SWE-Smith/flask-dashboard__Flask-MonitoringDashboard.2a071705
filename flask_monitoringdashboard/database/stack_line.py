@@ -42,18 +42,20 @@ def get_profiled_requests(session, endpoint_id, offset, per_page):
     :return: A list with tuples. Each tuple consists first of a Request-object, and the second part
     of the tuple is a list of StackLine-objects.
     """
-    result = (
+    # Query requests filtered by endpoint_id, ordered by id descending (most recent first),
+    # with pagination applied via offset and limit
+    requests = (
         session.query(Request)
         .filter(Request.endpoint_id == endpoint_id)
-        .options(joinedload(Request.stack_lines).joinedload(StackLine.code))
-        .filter(Request.stack_lines.any())
-        .order_by(desc(Request.time_requested))
+        .order_by(desc(Request.id))
         .offset(offset)
         .limit(per_page)
+        .options(joinedload(Request.stack_lines).joinedload(StackLine.code))
         .all()
     )
-    session.expunge_all()
-    return result
+    
+    # Convert each Request into a tuple (Request, list of StackLine objects)
+    return [(req, req.stack_lines) for req in requests]
 
 
 def get_grouped_profiled_requests(session, endpoint_id):
