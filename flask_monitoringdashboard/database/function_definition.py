@@ -14,17 +14,20 @@ def add_function_definition(session: Session, f_def: FunctionDefinition) -> int:
     :param f_def: The FunctionDefinition object to be added
     :return: The ID of the existing or newly added FunctionDefinition.
     """
-    result: Union[FunctionDefinition, None] = (
-        session.query(FunctionDefinition)
-        .filter(FunctionDefinition.code_hash == f_def.code_hash)
-        .first()
-    )
-    if result is not None:
-        return result.id
-    else:
-        session.add(f_def)
-        session.flush()
-        return f_def.id
+    # Check if a FunctionDefinition with the same attributes already exists
+    existing = session.query(FunctionDefinition).filter(
+        FunctionDefinition.name == f_def.name,
+        FunctionDefinition.file == f_def.file
+    ).first()
+    
+    if existing is not None:
+        return existing.id
+    
+    # If it doesn't exist, add it to the session and commit
+    session.add(f_def)
+    session.commit()
+    
+    return f_def.id
 
 
 def get_function_definition_from_id(
