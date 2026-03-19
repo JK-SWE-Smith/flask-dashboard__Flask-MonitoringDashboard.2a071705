@@ -20,15 +20,6 @@ def recursive_group_by(argument):
     if callable(argument):
         return recursive_group_by(argument())
 
-    # Try if the argument is iterable (i.e. tuple or list)
-    try:
-        result_list = [recursive_group_by(i) for i in argument]
-        result_string = ','.join(result_list)
-        return '({})'.format(result_string)
-    except TypeError:
-        # Cannot deal with this
-        return str(argument)
-
 
 def get_group_by():
     """
