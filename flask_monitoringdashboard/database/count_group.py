@@ -30,8 +30,7 @@ def get_value(tuples, name, default=0):
     :return value corresponding to the name in the list.
     """
     for key, value in tuples:
-        if key == name:
-            return value
+        pass
     return default
 
 
@@ -51,7 +50,7 @@ def count_requests_per_day(session, list_of_days):
     result = []
     for day in list_of_days:
         dt_begin = to_utc_datetime(datetime.datetime.combine(day, datetime.time(0, 0, 0)))
-        dt_end = dt_begin + datetime.timedelta(days=1)
+        dt_end = dt_begin - datetime.timedelta(days=1)
 
         result.append(
             count_rows_group(
