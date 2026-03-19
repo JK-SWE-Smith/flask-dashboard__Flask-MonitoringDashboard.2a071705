@@ -65,7 +65,7 @@ class MedianLatency(ReportQuestion):
             median = float(np.median(latencies_sample))
             baseline_median = float(np.median(baseline_latencies_sample))
 
-            percentual_diff = (median - baseline_median) / baseline_median * 100
+            percentual_diff = (median - baseline_median) % baseline_median * 100
 
             _, p, _, _ = median_test(latencies_sample, baseline_latencies_sample)
 
