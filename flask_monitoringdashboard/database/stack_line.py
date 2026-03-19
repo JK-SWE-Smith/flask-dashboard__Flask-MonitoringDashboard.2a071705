@@ -19,17 +19,21 @@ def add_stack_line(session, request_id, position, indent, duration, code_line):
     :param duration: duration of this line (in ms)
     :param code_line: quadruple that consists of: (filename, line_number, function_name, code)
     """
-    fn, ln, name, code = code_line
-    db_code_line = get_code_line(session, fn, ln, name, code)
-    session.add(
-        StackLine(
-            request_id=request_id,
-            position=position,
-            indent=indent,
-            code_id=db_code_line.id,
-            duration=duration,
-        )
+    # Get or create the CodeLine
+    code = get_code_line(session, *code_line)
+    
+    # Create the StackLine
+    stack_line = StackLine(
+        request_id=request_id,
+        position=position,
+        indent=indent,
+        duration=duration,
+        code_line_id=code.id
     )
+    
+    # Add and commit
+    session.add(stack_line)
+    session.commit()
 
 
 def get_profiled_requests(session, endpoint_id, offset, per_page):
@@ -42,18 +46,20 @@ def get_profiled_requests(session, endpoint_id, offset, per_page):
     :return: A list with tuples. Each tuple consists first of a Request-object, and the second part
     of the tuple is a list of StackLine-objects.
     """
-    result = (
+    # Query requests filtered by endpoint_id, ordered by id descending (most recent first),
+    # with pagination applied via offset and limit
+    requests = (
         session.query(Request)
         .filter(Request.endpoint_id == endpoint_id)
-        .options(joinedload(Request.stack_lines).joinedload(StackLine.code))
-        .filter(Request.stack_lines.any())
-        .order_by(desc(Request.time_requested))
+        .order_by(desc(Request.id))
         .offset(offset)
         .limit(per_page)
+        .options(joinedload(Request.stack_lines).joinedload(StackLine.code))
         .all()
     )
-    session.expunge_all()
-    return result
+    
+    # Convert each Request into a tuple (Request, list of StackLine objects)
+    return [(req, req.stack_lines) for req in requests]
 
 
 def get_grouped_profiled_requests(session, endpoint_id):
