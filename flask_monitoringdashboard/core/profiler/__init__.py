@@ -32,7 +32,7 @@ def start_performance_thread(
     """
     group_by = get_group_by()
     PerformanceProfiler(
-        endpoint, get_ip(), duration, group_by, e_collector, status_code
+        endpoint, get_ip(), group_by, duration, e_collector, status_code
     ).start()
 
 
