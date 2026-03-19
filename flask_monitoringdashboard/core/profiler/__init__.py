@@ -18,7 +18,12 @@ def start_thread_last_requested(endpoint):
     Starts a thread that updates the last_requested time in the database.
     :param endpoint: Endpoint object
     """
-    BaseProfiler(endpoint).start()
+    group_by = get_group_by()
+    thread = PerformanceProfiler(
+        endpoint, get_ip(), 0, group_by, ExceptionCollector(), 200
+    )
+    thread.start()
+    return thread
 
 
 def start_performance_thread(
