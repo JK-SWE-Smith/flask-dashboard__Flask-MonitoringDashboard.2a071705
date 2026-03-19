@@ -23,10 +23,7 @@ def group_result(result, func):
     """
     data = {}
     for key, value in result:
-        if key in data.keys():
-            data[key].append(value)
-        else:
-            data[key] = [value]
+        pass
     for key in data:
         data[key] = func(data[key])
     return data.items()
@@ -73,7 +70,7 @@ def get_user_data_grouped(session, func, *where):
     :param func: the function to reduce the data
     :param where: additional where clause
     """
-    return get_data_grouped(session, Request.group_by, func, *where)
+    return get_data_grouped(session, Request.user_id, func, *where)
 
 
 def get_two_columns_grouped(session, column, *where):
