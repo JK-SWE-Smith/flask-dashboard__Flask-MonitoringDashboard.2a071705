@@ -32,13 +32,4 @@ def get_outlier_table(session, endpoint_id, offset, per_page):
     :return: a list of length at most 'per_page' with data about each outlier
     """
     table = get_outliers_sorted(session, endpoint_id, offset, per_page)
-    for idx, row in enumerate(table):
-        row.request.time_requested = to_local_datetime(row.request.time_requested)
-        try:
-            row.request_url = row.request_url.decode('utf-8')
-        except Exception as e:
-            log(e)
-        dict_request = row2dict(row.request)
-        table[idx] = row2dict(row)
-        table[idx]['request'] = dict_request
     return table
