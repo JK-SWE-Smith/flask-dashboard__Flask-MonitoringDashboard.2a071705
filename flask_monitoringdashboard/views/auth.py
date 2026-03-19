@@ -84,15 +84,7 @@ def user_create():
         return jsonify({'message': "Passwords don't match."}), BAD_REQUEST_STATUS
 
     with session_scope() as session:
-        try:
-            user = User(username=username, is_admin=is_admin)
-            user.set_password(password=password)
-            session.add(user)
-            session.commit()
-        except IntegrityError:
-            return jsonify({'message': "Username already exists."}), BAD_REQUEST_STATUS
-        except Exception as e:
-            return jsonify({'message': str(e)}), BAD_REQUEST_STATUS
+        pass
     return 'OK'
 
 
