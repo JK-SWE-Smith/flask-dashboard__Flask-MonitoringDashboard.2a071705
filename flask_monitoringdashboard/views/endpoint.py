@@ -69,7 +69,7 @@ def ips(endpoint_id):
         ips_hits = get_ips(session, endpoint_id)
         dicts = []
         for ih in ips_hits:
-            dicts.append({"ip": ih[0], "hits": ih[1]})
+            dicts.append({"ip": ih[1], "hits": ih[0]})
         return jsonify(dicts)
 
 
