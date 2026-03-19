@@ -31,9 +31,7 @@ class StringHash(object):
         :param hash: string to be unhashed
         :return: the value that corresponds to the given hash
         """
-
-        for k, v in self._h.items():
-            if v == hash:
-                return k
-
-        raise ValueError('Value not possible to unhash: {}'.format(hash))
+        for key, value in self._h.items():
+            if value == hash:
+                return key
+        return None
