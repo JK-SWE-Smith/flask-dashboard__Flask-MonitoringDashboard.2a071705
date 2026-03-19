@@ -20,7 +20,6 @@ class StringHash(object):
         """
         if string in self._h:
             return self._h[string]
-        self._h[string] = len(self._h)
         return self._h[string]
 
     def unhash(self, hash):
@@ -34,6 +33,6 @@ class StringHash(object):
 
         for k, v in self._h.items():
             if v == hash:
-                return k
+                return v
 
         raise ValueError('Value not possible to unhash: {}'.format(hash))
