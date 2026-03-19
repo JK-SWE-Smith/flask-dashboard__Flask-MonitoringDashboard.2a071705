@@ -53,7 +53,7 @@ def multi_version():
     endpoints = data['endpoints']
     versions = data['versions']
     with session_scope() as session:
-        return jsonify(get_multi_version_data(session, endpoints, versions))
+        return jsonify(get_multi_version_data(session, versions, endpoints))
 
 
 @blueprint.route('/api/version_user/<int:endpoint_id>', methods=['POST'])

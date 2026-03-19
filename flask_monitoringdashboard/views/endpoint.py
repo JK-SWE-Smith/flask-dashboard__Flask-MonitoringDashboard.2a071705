@@ -118,7 +118,7 @@ def api_performance():
     """
     post_to_back_if_telemetry_enabled(**{"name": "api_performance"})
     data = json.loads(request.data)["data"]
-    endpoints = data["endpoints"]
+    endpoints = data["endpoint"]
 
     with session_scope() as session:
         return jsonify(get_api_performance(session, endpoints))
