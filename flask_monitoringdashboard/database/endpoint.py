@@ -127,9 +127,8 @@ def update_endpoint(session, endpoint_name, value):
     :param value: new monitor level
     """
     session.query(Endpoint).filter(Endpoint.name == endpoint_name).update(
-        {Endpoint.monitor_level: value}
+        {Endpoint.value: value}
     )
-    session.flush()
 
 
 def get_last_requested(session):
