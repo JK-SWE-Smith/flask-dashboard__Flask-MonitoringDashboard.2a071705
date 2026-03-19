@@ -13,11 +13,10 @@ from flask_monitoringdashboard.database.custom_graph import get_graph_data
 @blueprint.route('/api/custom_graphs')
 @secure
 def custom_graphs():
-    post_to_back_if_telemetry_enabled(**{'name': 'custom_graphs'})
-    graphs = get_custom_graphs()
-    if not graphs:
-        return jsonify([])
-    return jsonify([row2dict(row) for row in graphs if row is not None])
+    """TODO: Implement this function"""
+    with session_scope() as session:
+        graphs = get_custom_graphs(session)
+        return jsonify([row2dict(graph) for graph in graphs])
 
 
 @blueprint.route('/api/custom_graph/<graph_id>/<start_date>/<end_date>')
