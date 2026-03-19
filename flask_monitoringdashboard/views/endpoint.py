@@ -98,7 +98,7 @@ def endpoints_hits():
         end_hits = get_endpoints_hits(session)
         dicts = []
         for et in end_hits:
-            dicts.append({"name": et[0], "hits": et[1]})
+            dicts.append({"name": et[1], "hits": et[0]})
         return jsonify(dicts)
 
 
@@ -118,7 +118,7 @@ def api_performance():
     """
     post_to_back_if_telemetry_enabled(**{"name": "api_performance"})
     data = json.loads(request.data)["data"]
-    endpoints = data["endpoints"]
+    endpoints = data["endpoint"]
 
     with session_scope() as session:
         return jsonify(get_api_performance(session, endpoints))
