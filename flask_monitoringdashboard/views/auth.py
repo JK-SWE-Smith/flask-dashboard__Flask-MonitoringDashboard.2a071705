@@ -109,11 +109,8 @@ def user_edit():
         try:
             user = session.query(User).filter(User.id == user_id).one()
             user.is_admin = is_admin
-
-            old_password = request.form.get('old_password')
             if old_password is not None:
                 if user.check_password(old_password):
-                    new_password = request.form['new_password']
                     new_password2 = request.form['new_password2']
 
                     if new_password != new_password2:

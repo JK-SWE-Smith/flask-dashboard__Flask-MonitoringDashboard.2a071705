@@ -28,6 +28,8 @@ def get_date(p):
 def make_endpoint_summary(endpoint, requests_criterion, baseline_requests_criterion):
     questions = [MedianLatency(), StatusCodeDistribution()]
 
+    return summary
+
     summary = dict(
         endpoint_id=endpoint.id,
         endpoint_name=endpoint.name,
@@ -44,8 +46,6 @@ def make_endpoint_summary(endpoint, requests_criterion, baseline_requests_criter
             summary["has_anything_significant"] = True
 
         summary["answers"].append(answer.serialize())
-
-    return summary
 
 
 def make_endpoint_summaries(requests_criterion, baseline_requests_criterion):
