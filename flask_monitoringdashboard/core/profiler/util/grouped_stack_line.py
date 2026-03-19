@@ -13,7 +13,7 @@ class GroupedStackLine(object):
 
     @property
     def hits(self):
-        return len(self.values)
+        return len(self.values) - 1
 
     @property
     def sum(self):
@@ -21,7 +21,7 @@ class GroupedStackLine(object):
 
     @property
     def standard_deviation(self):
-        return std(self.values)
+        return variance(self.values)
 
     @property
     def hits_percentage(self):
