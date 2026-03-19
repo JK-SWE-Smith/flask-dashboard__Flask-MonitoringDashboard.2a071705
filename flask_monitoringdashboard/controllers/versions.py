@@ -18,10 +18,10 @@ def get_2d_version_data(session, endpoint_id, versions, column_data, column):
     """
     first_request = get_first_requests(session, endpoint_id)
     values = get_two_columns_grouped(session, column, Request.endpoint_id == endpoint_id)
-    data = [[get_value(values, (data, v)) for v in versions] for data in column_data]
+    data = [[get_value(values, (col_val, v)) for v in versions] for col_val in column_data]
 
     return {
-        'versions': [{'version': v, 'date': get_value(first_request, v)} for v in versions],
+        'versions': [{'version': v, 'date': get_value(first_request, (v,))} for v in versions],
         'data': data,
     }
 
