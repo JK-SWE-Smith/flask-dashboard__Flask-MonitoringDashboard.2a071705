@@ -414,19 +414,6 @@ def session_scope():
     """
     session_obj = scoped_session(DBSession)
     session = session_obj()
-    try:
-        yield session
-        session.commit()
-    except exc.OperationalError as e:
-        print("Will retry commit, due to the following error: {}".format(e))
-        session.rollback()
-        time.sleep(0.5 + random.random())
-        session.commit()
-    except Exception as e:
-        session.rollback()
-        print("No commit has been made, due to the following error: {}".format(e))
-    finally:
-        session.close()
 
 
 def row2dict(row):
