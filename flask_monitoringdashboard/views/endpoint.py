@@ -53,7 +53,7 @@ def users(endpoint_id):
         users_hits = get_users(session, endpoint_id)
         dicts = []
         for uh in users_hits:
-            dicts.append({"user": uh[0], "hits": uh[1]})
+            dicts.append({"user": uh[1], "hits": uh[0]})
         return jsonify(dicts)
 
 
