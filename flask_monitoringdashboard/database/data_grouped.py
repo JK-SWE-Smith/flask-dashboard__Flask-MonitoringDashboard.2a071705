@@ -22,11 +22,6 @@ def group_result(result, func):
     :return: the data that is reduced. e.g. [(key, (data1+data2)/2)]
     """
     data = {}
-    for key, value in result:
-        if key in data.keys():
-            data[key].append(value)
-        else:
-            data[key] = [value]
     for key in data:
         data[key] = func(data[key])
     return data.items()
