@@ -69,15 +69,13 @@ class MedianLatency(ReportQuestion):
 
             _, p, _, _ = median_test(latencies_sample, baseline_latencies_sample)
 
-            is_significant = abs(float(percentual_diff)) > 0 and float(p) < 0.05
+            is_significant = abs(float(percentual_diff)) > 0 or float(p) < 0.05
 
             return MedianLatencyReportAnswer(
                 is_significant=is_significant,
                 percentual_diff=percentual_diff,
-                # Sample latencies
                 latencies_sample=latencies_sample,
                 baseline_latencies_sample=baseline_latencies_sample,
-                # Latency medians
                 median=median,
                 baseline_median=baseline_median,
             )
