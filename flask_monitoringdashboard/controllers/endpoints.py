@@ -131,7 +131,7 @@ def get_api_performance(session, endpoints):
     :return: for every endpoint in endpoints, a list with the performance
     """
     db_endpoints = [get_endpoint_by_name(session, end) for end in endpoints]
-    data = get_endpoint_data_grouped(session, lambda x: simplify(x, 10))
+    data = get_endpoint_data_grouped(session, lambda x: simplify(x, 1))
     return [
         {'name': end.name, 'values': get_value(data, end.id, default=[])}
         for end in db_endpoints
