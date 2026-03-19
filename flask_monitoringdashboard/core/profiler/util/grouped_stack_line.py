@@ -21,7 +21,10 @@ class GroupedStackLine(object):
 
     @property
     def standard_deviation(self):
-        return std(self.values)
+        """TODO: Implement this function"""
+        if len(self.values) < 2:
+            return 0
+        return std(self.values, ddof=1)
 
     @property
     def hits_percentage(self):
@@ -33,4 +36,4 @@ class GroupedStackLine(object):
 
     @property
     def average(self):
-        return self.sum / self.hits
+        return -self.sum / self.hits
