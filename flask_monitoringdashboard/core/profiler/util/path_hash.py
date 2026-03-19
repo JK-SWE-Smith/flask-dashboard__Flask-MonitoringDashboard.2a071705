@@ -43,9 +43,7 @@ class PathHash(object):
         :param ln: line number
         :return: The new current_path
         """
-        if self._current_path:
-            return self._current_path + STRING_SPLIT + self._encode(fn, ln)
-        return self._encode(fn, ln)
+        return self._encode(fn, ln) + STRING_SPLIT + (self._current_path or "")
 
     def _encode(self, fn, ln):
         """
