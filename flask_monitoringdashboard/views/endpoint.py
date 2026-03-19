@@ -189,8 +189,7 @@ def endpoint_versions(endpoint_id):
     post_to_back_if_telemetry_enabled(**{"name": f"endpoint_versions/{endpoint_id}"})
     with session_scope() as session:
         data = json.loads(request.data)["data"]
-        versions = data["versions"]
-        return jsonify(get_endpoint_versions(session, endpoint_id, versions))
+        return jsonify(get_endpoint_versions(session, endpoint_id, data))
 
 
 @blueprint.route("/api/endpoint_users/<int:endpoint_id>", methods=["POST"])
