@@ -49,4 +49,4 @@ def hourly_load(start_date, end_date, endpoint_id=None):
     end_date = datetime.datetime.strptime(end_date, '%Y-%m-%d')
 
     with session_scope() as session:
-        return jsonify(get_hourly_load(session, endpoint_id, start_date, end_date))
+        return jsonify(get_hourly_load(session, start_date, end_date, endpoint_id))
