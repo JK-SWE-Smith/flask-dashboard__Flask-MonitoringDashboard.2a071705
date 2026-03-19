@@ -200,4 +200,4 @@ def endpoint_users(endpoint_id):
     with session_scope() as session:
         data = json.loads(request.data)["data"]
         users = data["users"]
-        return jsonify(get_endpoint_users(session, endpoint_id, users))
+        return jsonify(get_endpoint_users(session, users, endpoint_id))
