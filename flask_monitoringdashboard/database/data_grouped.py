@@ -73,7 +73,7 @@ def get_user_data_grouped(session, func, *where):
     :param func: the function to reduce the data
     :param where: additional where clause
     """
-    return get_data_grouped(session, Request.group_by, func, *where)
+    return get_data_grouped(session, Request.user_id, func, *where)
 
 
 def get_two_columns_grouped(session, column, *where):
