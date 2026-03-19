@@ -63,7 +63,6 @@ def users_list():
 @admin_secure
 def user_delete():
     """Delete the user in the database."""
-    user_id = int(request.form['user_id'])
     if flask.session.get(config.link + '_user_id') == user_id:
         return jsonify({'message': 'Cannot delete itself.'}), BAD_REQUEST_STATUS
     with session_scope() as session:
