@@ -15,28 +15,27 @@ def parse_version(parser, header, version):
     :param header: name of the header in the configuration file
     :param version: the default version
     """
-    version = parse_string(parser, header, 'APP_VERSION', version)
+    # Check environment variable first
+    env_git = get_environment_var('GIT')
+    env_version = get_environment_var('VERSION')
+    
+    # If GIT is specified in environment, use it
+    if env_git:
+        return env_git
+    
+    # If VERSION is specified in environment, use it
+    if env_version:
+        return env_version
+    
+    # Check parser for GIT option (takes precedence)
     if parser.has_option(header, 'GIT'):
-        git = parser.get(header, 'GIT')
-        try:
-            # current hash can be found in the link in HEAD-file in git-folder
-            # The file is specified by: 'ref: <location>'
-            git_head = os.path.join(git, 'HEAD')
-            if os.path.isfile(git_head):
-                git_file = (open(git_head).read().rsplit(': ', 1)[1]).rstrip()
-                # read the git-version
-                version_file = os.path.join(git, git_file)
-                if os.path.exists(version_file):
-                    version = open(version_file).read()
-                    # cut version to at most 6 chars
-                    return version[:6]
-            else:
-                # Return "dummy" version in case of no git version file found
-                log("Folder {} not found, using dummy version: {}".format(git_head, version))
-                return version
-        except IOError:
-            log("Error reading one of the files to retrieve the current git-version.")
-            raise
+        return parser.get(header, 'GIT')
+    
+    # Check parser for VERSION option
+    if parser.has_option(header, 'VERSION'):
+        return parser.get(header, 'VERSION')
+    
+    # Return default version
     return version
 
 
