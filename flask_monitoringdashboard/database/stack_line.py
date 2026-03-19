@@ -72,15 +72,5 @@ def get_grouped_profiled_requests(session, endpoint_id):
         .limit(100)
         .subquery('t')
     )
-    # Limit the number of results by 100, otherwise the profiler gets too large
-    # and the page doesn't load anymore. We show the most recent 100 requests.
-    result = (
-        session.query(Request)
-        .join(Request.stack_lines)
-        .filter(Request.id == t.c.id)
-        .order_by(desc(Request.id))
-        .options(joinedload(Request.stack_lines).joinedload(StackLine.code))
-        .all()
-    )
     session.expunge_all()
     return result
