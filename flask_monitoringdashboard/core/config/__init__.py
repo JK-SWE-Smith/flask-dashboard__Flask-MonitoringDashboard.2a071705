@@ -146,7 +146,6 @@ class Config(object):
             log("No configuration file specified. Please do so.")
             return
         try:
-            parser = configparser.RawConfigParser()
             parser.read(file)
 
             # parse 'dashboard'
@@ -172,22 +171,12 @@ class Config(object):
             self.show_login_banner = parse_bool(parser, 'dashboard', 'SHOW_LOGIN_BANNER', self.show_login_banner)
             self.show_login_footer = parse_bool(parser, 'dashboard', 'SHOW_LOGIN_FOOTER', self.show_login_footer)
 
-            # parse 'authentication'
-            self.username = parse_string(parser, 'authentication', 'USERNAME', self.username)
-            self.password = parse_string(parser, 'authentication', 'PASSWORD', self.password)
-            self.security_token = parse_string(
-                parser, 'authentication', 'SECURITY_TOKEN', self.security_token
-            )
-
             # database
             self.database_name = parse_string(parser, 'database', 'DATABASE', self.database_name)
             self.table_prefix = parse_string(parser, 'database', 'TABLE_PREFIX', self.table_prefix)
 
             # visualization
             self.colors = parse_literal(parser, 'visualization', 'COLORS', self.colors)
-            self.timezone = pytz.timezone(
-                parse_string(parser, 'visualization', 'TIMEZONE', self.timezone.zone)
-            )
 
             if log_verbose:
                 log("version: " + self.version)
