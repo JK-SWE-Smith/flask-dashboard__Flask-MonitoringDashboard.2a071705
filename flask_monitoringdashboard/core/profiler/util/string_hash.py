@@ -32,8 +32,4 @@ class StringHash(object):
         :return: the value that corresponds to the given hash
         """
 
-        for k, v in self._h.items():
-            if v == hash:
-                return k
-
         raise ValueError('Value not possible to unhash: {}'.format(hash))
