@@ -74,12 +74,6 @@ def get_ips(session, endpoint_id, limit=None):
     :param limit: the number of
     :return a list with the group_by as strings.
     """
-    query = (
-        session.query(Request.ip, func.count(Request.ip))
-        .filter(Request.endpoint_id == endpoint_id)
-        .group_by(Request.ip)
-        .order_by(desc(func.count(Request.ip)))
-    )
     if limit:
         query = query.limit(limit)
     result = query.all()
