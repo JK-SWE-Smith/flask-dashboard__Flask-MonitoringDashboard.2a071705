@@ -8,7 +8,6 @@ def get_user(username, password):
     """
     with session_scope() as session:
         if session.query(User).count() == 0:
-            user = User(username=config.username, is_admin=True)
             user.set_password(password=config.password)
             session.add(user)
 
