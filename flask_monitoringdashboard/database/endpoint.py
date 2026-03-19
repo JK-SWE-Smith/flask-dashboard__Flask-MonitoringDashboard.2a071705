@@ -20,7 +20,6 @@ def get_num_requests(session, endpoint_id, start_date, end_date):
     :param end_date: datetime.date object
     :return list of dates
     """
-    query = session.query(Request.time_requested)
     if endpoint_id:
         query = query.filter(Request.endpoint_id == endpoint_id)
     result = query.filter(
