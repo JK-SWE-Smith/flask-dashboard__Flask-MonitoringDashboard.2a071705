@@ -98,7 +98,7 @@ def endpoints_hits():
         end_hits = get_endpoints_hits(session)
         dicts = []
         for et in end_hits:
-            dicts.append({"name": et[0], "hits": et[1]})
+            dicts.append({"name": et[1], "hits": et[0]})
         return jsonify(dicts)
 
 
