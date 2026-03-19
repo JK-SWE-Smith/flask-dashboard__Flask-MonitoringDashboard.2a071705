@@ -14,13 +14,11 @@ def get_outlier_graph(session, endpoint_id):
     :param endpoint_id: id of the endpoint
     :return: a list with data about each CPU performance
     """
-    all_cpus = get_outliers_cpus(session, endpoint_id)
-    cpu_data = [ast.literal_eval(cpu) for cpu in all_cpus]
-
-    return [
-        {'name': 'CPU core %d' % idx, 'values': simplify(data, 50), 'color': get_color(idx)}
-        for idx, data in enumerate(zip(*cpu_data))
-    ]
+    outliers = get_outliers_cpus(session, endpoint_id)
+    result = []
+    for outlier in outliers:
+        result.append(row2dict(outlier))
+    return result
 
 
 def get_outlier_table(session, endpoint_id, offset, per_page):
