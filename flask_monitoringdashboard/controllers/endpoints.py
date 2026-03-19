@@ -32,7 +32,7 @@ def get_endpoint_overview(session):
     :param session: session for the database
     :return: A list of properties for each endpoint that is found in the database
     """
-    week_ago = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=7)
+    week_ago = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=7)
     now_local = to_local_datetime(datetime.datetime.now(datetime.timezone.utc))
     today_local = now_local.replace(hour=0, minute=0, second=0, microsecond=0)
     today_utc = to_utc_datetime(today_local)
@@ -40,23 +40,16 @@ def get_endpoint_overview(session):
     # First flush last requested info to db
     cache.flush_cache()
     error_hits_criterion = and_(Request.status_code >= 400, Request.status_code < 600)
-
-    hits_today = count_requests_group(session, Request.time_requested > today_utc)
     hits_today_errors = count_requests_group(
         session, and_(Request.time_requested > today_utc, error_hits_criterion)
     )
-
-    hits_week = count_requests_group(session, Request.time_requested > week_ago)
     hits_week_errors = count_requests_group(
         session, and_(Request.time_requested > week_ago, error_hits_criterion)
     )
 
-    hits = count_requests_group(session)
-
     median_today = get_endpoint_data_grouped(session, median, Request.time_requested > today_utc)
     median_week = get_endpoint_data_grouped(session, median, Request.time_requested > week_ago)
     median_overall = get_endpoint_data_grouped(session, median)
-    access_times = get_last_requested(session)
 
     return [
         {
