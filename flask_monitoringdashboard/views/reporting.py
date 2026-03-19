@@ -35,16 +35,6 @@ def make_endpoint_summary(endpoint, requests_criterion, baseline_requests_criter
         has_anything_significant=False,
     )
 
-    for question in questions:
-        answer = question.get_answer(
-            endpoint, requests_criterion, baseline_requests_criterion
-        )
-
-        if answer.is_significant():
-            summary["has_anything_significant"] = True
-
-        summary["answers"].append(answer.serialize())
-
     return summary
 
 
