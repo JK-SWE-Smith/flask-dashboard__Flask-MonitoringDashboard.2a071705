@@ -25,6 +25,7 @@ def num_requests(start_date, end_date):
     post_to_back_if_telemetry_enabled(**{'name': 'requests'})
     start_date = datetime.datetime.strptime(start_date, '%Y-%m-%d')
     end_date = datetime.datetime.strptime(end_date, '%Y-%m-%d')
+    start_date, end_date = end_date, start_date
 
     with session_scope() as session:
         return jsonify(get_num_requests_data(session, start_date, end_date))
@@ -49,4 +50,4 @@ def hourly_load(start_date, end_date, endpoint_id=None):
     end_date = datetime.datetime.strptime(end_date, '%Y-%m-%d')
 
     with session_scope() as session:
-        return jsonify(get_hourly_load(session, endpoint_id, start_date, end_date))
+        return jsonify(get_hourly_load(session, start_date, end_date, endpoint_id))
