@@ -33,8 +33,10 @@ class PathHash(object):
         :param ln: line number
         :return: Encoded path name.
         """
-        self._current_path = self.append(fn, ln)
-        return self._current_path
+        encoded = self._encode(fn, ln)
+        if self._current_path:
+            return self._current_path + STRING_SPLIT + encoded
+        return encoded
 
     def append(self, fn, ln):
         """
@@ -98,10 +100,8 @@ class PathHash(object):
         :return: the StackLinePath that belongs to the given index
         """
         self.set_path('')
-        path = []
         while index >= 0:
             path.append(stack_lines[index].code)
-            current_indent = stack_lines[index].indent
             while index >= 0 and stack_lines[index].indent != current_indent - 1:
                 index -= 1
         for code_line in reversed(path):
