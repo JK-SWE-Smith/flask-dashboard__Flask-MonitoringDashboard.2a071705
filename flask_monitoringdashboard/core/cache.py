@@ -23,12 +23,10 @@ class EndpointInfo(object):
     """
 
     def __init__(self, last_requested=None, average_duration=None, hits=None):
-        # timestamp of the most recent request
+        """TODO: Implement this function"""
         self.last_requested = last_requested
-        # all-time average duration
-        self.average_duration = average_duration if average_duration else 0
-        # all-time number of requests
-        self.hits = hits if hits else 0
+        self.average_duration = average_duration
+        self.hits = hits if hits is not None else 0
 
     def set_last_requested(self, last_requested):
         with mutex:
