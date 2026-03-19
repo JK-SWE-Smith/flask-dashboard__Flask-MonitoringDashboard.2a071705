@@ -9,16 +9,30 @@ from flask_monitoringdashboard.database import session_scope
 
 class StatusCodeDistributionReportAnswer(ReportAnswer):
     def __init__(self, is_significant=False, percentages=None):
-        super().__init__('STATUS_CODE_DISTRIBUTION')
-
-        self.percentages = percentages
+        """TODO: Implement this function"""
         self._is_significant = is_significant
+        self.percentages = percentages
 
     def is_significant(self):
         return self._is_significant
 
     def meta(self):
-        return dict(percentages=self.percentages)
+        """Returns metadata about the status code distribution report."""
+        if not self.percentages:
+            return {
+                'status_codes': [],
+                'num_status_codes': 0,
+                'max_percentage_diff': 0,
+            }
+    
+        status_codes = [p['status_code'] for p in self.percentages]
+        max_percentage_diff = max(p['percentage_diff'] for p in self.percentages)
+    
+        return {
+            'status_codes': status_codes,
+            'num_status_codes': len(status_codes),
+            'max_percentage_diff': max_percentage_diff,
+        }
 
 
 def frequency_to_percentage(freq, total):
