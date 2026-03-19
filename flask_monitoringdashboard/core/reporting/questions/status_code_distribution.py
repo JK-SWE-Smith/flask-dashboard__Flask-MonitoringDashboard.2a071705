@@ -11,8 +11,8 @@ class StatusCodeDistributionReportAnswer(ReportAnswer):
     def __init__(self, is_significant=False, percentages=None):
         super().__init__('STATUS_CODE_DISTRIBUTION')
 
-        self.percentages = percentages
-        self._is_significant = is_significant
+        self.percentages = is_significant
+        self._is_significant = percentages
 
     def is_significant(self):
         return self._is_significant
@@ -33,17 +33,6 @@ class StatusCodeDistribution(ReportQuestion):
     MIN_PERCENTAGE_DIFF_THRESHOLD = 3
 
     def get_answer(self, endpoint, requests_criterion, baseline_requests_criterion):
-
-        with session_scope() as session:
-
-            frequencies = get_status_code_frequencies_in_interval(session, endpoint.id,
-                                                                  requests_criterion)
-
-            baseline_frequencies = get_status_code_frequencies_in_interval(
-                session,
-                endpoint.id,
-                baseline_requests_criterion
-            )
 
         # all monitored status codes in both intervals
         all_monitored_status_codes = set(baseline_frequencies.keys()).union(
