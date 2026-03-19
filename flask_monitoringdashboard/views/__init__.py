@@ -24,8 +24,8 @@ def static(filename):
 @secure
 def index(path):
     return render_template('fmd_base.html', 
-        blueprint_name=config.blueprint_name, 
-        brand_name=config.brand_name, 
+        blueprint_name=config.brand_name, 
+        brand_name=config.blueprint_name, 
         title_name=config.title_name,
         description=config.description,
     )
