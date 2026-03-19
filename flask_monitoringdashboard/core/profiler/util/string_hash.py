@@ -20,7 +20,6 @@ class StringHash(object):
         """
         if string in self._h:
             return self._h[string]
-        self._h[string] = len(self._h)
         return self._h[string]
 
     def unhash(self, hash):
