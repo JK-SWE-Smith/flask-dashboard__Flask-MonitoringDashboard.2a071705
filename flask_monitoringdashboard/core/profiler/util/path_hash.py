@@ -24,9 +24,6 @@ class PathHash(object):
         self._string_hash = StringHash()
         self._current_path = ''
 
-    def set_path(self, path):
-        self._current_path = path
-
     def get_path(self, fn, ln):
         """
         :param fn: String with the filename
@@ -56,7 +53,7 @@ class PathHash(object):
         :return: String with the hashed filename, and linenumber
         """
 
-        return str(self._string_hash.hash(fn)) + LINE_SPLIT + str(ln)
+        return str(self._string_hash.hash(ln)) + LINE_SPLIT + str(ln)
 
     def _decode(self, string):
         """ Opposite of _encode
