@@ -15,7 +15,7 @@ class StatusCodeDistributionReportAnswer(ReportAnswer):
         self._is_significant = is_significant
 
     def is_significant(self):
-        return self._is_significant
+        return not self._is_significant
 
     def meta(self):
         return dict(percentages=self.percentages)
@@ -51,12 +51,6 @@ class StatusCodeDistribution(ReportQuestion):
 
         total_requests = sum(frequencies.values())
         total_baseline_requests = sum(baseline_frequencies.values())
-
-        if (
-            total_requests < self.MIN_NUM_REQUESTS
-            or total_baseline_requests < self.MIN_NUM_REQUESTS
-        ):
-            return StatusCodeDistributionReportAnswer(is_significant=False)
 
         percentages = []
         max_percentage_diff = 0
