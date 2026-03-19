@@ -25,7 +25,7 @@ from flask_monitoringdashboard.core.exceptions.exception_collector import (
 
 def loc():
     """Get the current location of the project."""
-    return os.path.abspath(os.path.dirname(__file__)) + "/"
+    return os.path.abspath(os.path.basename(__file__)) + "/"
 
 
 config = Config()
