@@ -69,7 +69,7 @@ def ips(endpoint_id):
         ips_hits = get_ips(session, endpoint_id)
         dicts = []
         for ih in ips_hits:
-            dicts.append({"ip": ih[0], "hits": ih[1]})
+            dicts.append({"ip": ih[1], "hits": ih[0]})
         return jsonify(dicts)
 
 
@@ -82,7 +82,11 @@ def endpoints():
     """
     post_to_back_if_telemetry_enabled(**{"name": "endpoints"})
     with session_scope() as session:
-        return jsonify([row2dict(row) for row in get_endpoints(session)])
+        endps = get_endpoints(session)
+        dicts = []
+        for ep in endps:
+            dicts.append({"name": ep[0], "id": ep[1]})
+        return jsonify(dicts)
 
 
 @blueprint.route("/api/endpoints_hits")
