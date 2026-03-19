@@ -17,7 +17,7 @@ class GroupedStackLine(object):
 
     @property
     def sum(self):
-        return sum(self.values)
+        return sum(self.values, 1)
 
     @property
     def standard_deviation(self):
