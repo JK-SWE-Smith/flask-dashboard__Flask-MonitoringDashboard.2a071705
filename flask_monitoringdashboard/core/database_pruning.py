@@ -64,62 +64,64 @@ def delete_entries_unreferenced_by_exception_occurrence(session: Session):
     FilePaths and FunctionDefinitions that are not referenced by any FunctionLocations, and
     CodeLines that are not referenced by any ExceptionStackLines and not referenced by any StackLines
     """
-    # Delete ExceptionTypes that are not referenced by any ExceptionOccurrences
+    # Delete ExceptionTypes not referenced by any ExceptionOccurrence
     session.query(ExceptionType).filter(
-        ~session.query(ExceptionOccurrence)
-        .filter(ExceptionOccurrence.exception_type_id == ExceptionType.id)
-        .exists()
+        ~session.query(ExceptionOccurrence).filter(
+            ExceptionOccurrence.exception_type_id == ExceptionType.id
+        ).exists()
     ).delete(synchronize_session=False)
 
-    # Delete ExceptionMessages that are not referenced by any ExceptionOccurrences
+    # Delete ExceptionMessages not referenced by any ExceptionOccurrence
     session.query(ExceptionMessage).filter(
-        ~session.query(ExceptionOccurrence)
-        .filter(ExceptionOccurrence.exception_msg_id == ExceptionMessage.id)
-        .exists()
+        ~session.query(ExceptionOccurrence).filter(
+            ExceptionOccurrence.exception_message_id == ExceptionMessage.id
+        ).exists()
     ).delete(synchronize_session=False)
 
-    # Find and delete StackTraceSnapshots (along with their ExceptionStackLines) that are not referenced by any ExceptionOccurrences
-    stack_trace_snapshots_to_delete = (
-        session.query(StackTraceSnapshot)
-        .filter(
-            ~session.query(ExceptionOccurrence)
-            .filter(ExceptionOccurrence.stack_trace_snapshot_id == StackTraceSnapshot.id)
-            .exists()
-        )
-        .all()
-    )
-    for stack_trace_snapshot in stack_trace_snapshots_to_delete:
-        session.query(ExceptionStackLine).filter(
-            ExceptionStackLine.stack_trace_snapshot_id == stack_trace_snapshot.id
-        ).delete()
-        session.delete(stack_trace_snapshot)
+    # Delete StackTraceSnapshots (and their ExceptionStackLines via cascade) 
+    # not referenced by any ExceptionOccurrence
+    session.query(StackTraceSnapshot).filter(
+        ~session.query(ExceptionOccurrence).filter(
+            ExceptionOccurrence.stack_trace_snapshot_id == StackTraceSnapshot.id
+        ).exists()
+    ).delete(synchronize_session=False)
 
-    # Delete ExceptionFrames that are not referenced by any ExceptionStackLines
+    # Delete ExceptionFrames not referenced by any ExceptionStackLine
     session.query(ExceptionFrame).filter(
-        ~session.query(ExceptionStackLine)
-        .filter(ExceptionStackLine.exception_frame_id == ExceptionFrame.id)
-        .exists()
+        ~session.query(ExceptionStackLine).filter(
+            ExceptionStackLine.exception_frame_id == ExceptionFrame.id
+        ).exists()
     ).delete(synchronize_session=False)
 
-    # Delete FunctionLocations that are not referenced by any ExceptionFrames
+    # Delete FunctionLocations not referenced by any ExceptionFrame
     session.query(FunctionLocation).filter(
-        ~session.query(ExceptionFrame)
-        .filter(ExceptionFrame.function_location_id == FunctionLocation.id)
-        .exists()
+        ~session.query(ExceptionFrame).filter(
+            ExceptionFrame.function_location_id == FunctionLocation.id
+        ).exists()
     ).delete(synchronize_session=False)
 
-    # Delete FilePaths that are not referenced by any FunctionLocations
+    # Delete FilePaths not referenced by any FunctionLocation
     session.query(FilePath).filter(
-        ~session.query(FunctionLocation)
-        .filter(FunctionLocation.file_path_id == FilePath.id)
-        .exists()
+        ~session.query(FunctionLocation).filter(
+            FunctionLocation.file_path_id == FilePath.id
+        ).exists()
     ).delete(synchronize_session=False)
 
-    # Delete FunctionDefinitions that are not referenced by any FunctionLocations
+    # Delete FunctionDefinitions not referenced by any FunctionLocation
     session.query(FunctionDefinition).filter(
-        ~session.query(FunctionLocation)
-        .filter(FunctionLocation.function_definition_id == FunctionDefinition.id)
-        .exists()
+        ~session.query(FunctionLocation).filter(
+            FunctionLocation.function_definition_id == FunctionDefinition.id
+        ).exists()
+    ).delete(synchronize_session=False)
+
+    # Delete CodeLines not referenced by any ExceptionStackLine AND not referenced by any StackLine
+    session.query(CodeLine).filter(
+        ~session.query(ExceptionStackLine).filter(
+            ExceptionStackLine.code_id == CodeLine.id
+        ).exists()
+        & ~session.query(StackLine).filter(
+            StackLine.code_id == CodeLine.id
+        ).exists()
     ).delete(synchronize_session=False)
 
 
