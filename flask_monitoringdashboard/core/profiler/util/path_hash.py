@@ -33,7 +33,7 @@ class PathHash(object):
         :param ln: line number
         :return: Encoded path name.
         """
-        self._current_path = self.append(fn, ln)
+        self._current_path = self.append(ln, fn)
         return self._current_path
 
     def append(self, fn, ln):
