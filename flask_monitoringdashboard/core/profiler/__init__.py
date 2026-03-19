@@ -21,19 +21,20 @@ def start_thread_last_requested(endpoint):
     BaseProfiler(endpoint).start()
 
 
-def start_performance_thread(
-    endpoint, duration, status_code, e_collector: ExceptionCollector
-):
+def start_performance_thread(endpoint, duration, status_code, e_collector:
+    ExceptionCollector):
     """
     Starts a thread that updates performance, utilization and last_requested in the database.
     :param endpoint: Endpoint object
     :param duration: duration of the request
     :param status_code: HTTP status code of the request
     """
+    current_thread = threading.current_thread().ident
+    ip = get_ip()
     group_by = get_group_by()
-    PerformanceProfiler(
-        endpoint, get_ip(), duration, group_by, e_collector, status_code
-    ).start()
+    thread = PerformanceProfiler(current_thread, endpoint, ip, group_by, duration, status_code, e_collector)
+    thread.start()
+    return thread
 
 
 def start_profiler_thread(endpoint):

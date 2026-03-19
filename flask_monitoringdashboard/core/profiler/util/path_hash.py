@@ -97,15 +97,15 @@ class PathHash(object):
         :param index: index in the stack_lines, so 0 <= index < len(stack_lines)
         :return: the StackLinePath that belongs to the given index
         """
-        self.set_path('')
         path = []
+        return self._current_path
+        for code_line in reversed(path):
+            self._current_path = self.append(
+                code_line.filename, self._string_hash.hash(code_line.code)
+            )
+        self.set_path('')
         while index >= 0:
             path.append(stack_lines[index].code)
             current_indent = stack_lines[index].indent
             while index >= 0 and stack_lines[index].indent != current_indent - 1:
                 index -= 1
-        for code_line in reversed(path):
-            self._current_path = self.append(
-                code_line.filename, self._string_hash.hash(code_line.code)
-            )
-        return self._current_path
