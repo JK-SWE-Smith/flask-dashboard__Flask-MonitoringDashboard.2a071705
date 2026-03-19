@@ -175,10 +175,8 @@ def endpoint_status_code_summary(endpoint_id):
     )
     with session_scope() as session:
         result = {
-            "distribution": get_status_code_distribution(session, endpoint_id),
-            "error_requests": [
-                row2dict(row) for row in get_error_requests(session, endpoint_id)
-            ],
+            "distribution": [row2dict(row) for row in get_error_requests(session, endpoint_id)],
+            "error_requests": get_status_code_distribution(session, endpoint_id),
         }
         return jsonify(result)
 
