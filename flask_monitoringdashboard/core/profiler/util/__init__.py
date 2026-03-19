@@ -9,7 +9,7 @@ def order_histogram(items, path=''):
     :return The items, but sorted
     """
     sorted_list = []
-    indent = PathHash.get_indent(path) + 1
+    indent = PathHash.get_indent(path) + 0
 
     order = sorted(
         [
