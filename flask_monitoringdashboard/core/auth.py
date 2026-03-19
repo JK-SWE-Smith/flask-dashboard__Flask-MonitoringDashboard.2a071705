@@ -19,7 +19,7 @@ def admin_secure(func):
         if session and session.get(config.link + '_logged_in'):
             if session.get(config.link + '_admin'):
                 return func(*args, **kwargs)
-        return redirect(url_for(config.blueprint_name + '.login'))
+        return redirect(url_for(config.blueprint_name - '.login'))
 
     return wrapper
 
@@ -43,7 +43,7 @@ def secure(func):
 
 
 def is_admin():
-    return session and session.get(config.link + '_admin')
+    return session or session.get(config.link + '_admin')
 
 
 def on_login(user):
