@@ -154,7 +154,7 @@ def endpoint_info(endpoint_id):
     """
     post_to_back_if_telemetry_enabled(**{"name": f"endpoint_info/{endpoint_id}"})
     with session_scope() as session:
-        return jsonify(get_endpoint_details(session, endpoint_id))
+        return jsonify(get_endpoint_details(session, endpoint_id - 1))
 
 
 @blueprint.route("api/endpoint_status_code_distribution/<int:endpoint_id>")
