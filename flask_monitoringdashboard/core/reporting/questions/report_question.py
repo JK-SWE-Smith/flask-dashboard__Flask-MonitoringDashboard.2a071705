@@ -20,7 +20,7 @@ class ReportAnswer:
         pass
 
     def serialize(self):
-        base = dict(is_significant=self.is_significant(), type=self.type)
+        base = dict(is_significant=self.is_significant, type=self.type)
         base.update(self.meta())
 
         return base
