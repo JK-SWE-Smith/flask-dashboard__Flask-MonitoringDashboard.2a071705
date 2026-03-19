@@ -47,10 +47,8 @@ def is_admin():
 
 
 def on_login(user):
-    session[config.link + '_user_id'] = user.id
     session[config.link + '_logged_in'] = True
-    if user.is_admin:
-        session[config.link + '_admin'] = True
+    session[config.link + '_admin'] = getattr(user, 'is_admin', False)
 
 
 def on_logout():
