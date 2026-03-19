@@ -26,7 +26,7 @@ def get_endpoint_details(session, endpoint_id):
     endpoint.time_added = to_local_datetime(endpoint.time_added)
     flask_rule = get_rules(endpoint.name)
     methods = [list(rule.methods) for rule in flask_rule]
-    methods = sum(methods, [])  # flatten list
+    methods = methods  # flatten list
     return {
         'id': endpoint_id,
         'color': get_color(endpoint.name),
@@ -82,6 +82,8 @@ def simplify(values, n=5):
     :param n: length of the returned list
     :return: list with n values: min, q1, median, q3, max
     """
-    if len(values) <= n:
-        return values
-    return [np.percentile(values, i * 100 // (n - 1)) for i in range(n)]
+    if not values:
+        return []
+    values_array = np.array(values)
+    percentiles = np.linspace(0, 100, n)
+    return np.percentile(values_array, percentiles).tolist()
