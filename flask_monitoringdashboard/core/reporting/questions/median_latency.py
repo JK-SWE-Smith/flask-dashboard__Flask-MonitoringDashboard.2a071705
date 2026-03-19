@@ -32,15 +32,12 @@ class MedianLatencyReportAnswer(ReportAnswer):
         self._median = median
 
     def meta(self):
-        return dict(
-            latencies_samples=dict(
-                baseline=self._baseline_latencies_sample,
-                comparison=self._latencies_sample
-            ),
-            median=self._median,
-            baseline_median=self._baseline_median,
-            percentual_diff=self._percentual_diff,
-        )
+        return {
+            'median': self._median,
+            'baseline_median': self._baseline_median,
+            'percentual_diff': self._percentual_diff,
+            'is_significant': self._is_significant,
+        }
 
     def is_significant(self):
         return self._is_significant
