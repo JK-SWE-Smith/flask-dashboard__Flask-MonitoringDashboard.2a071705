@@ -96,7 +96,6 @@ def get_endpoint_by_name(session, endpoint_name):
     :return Endpoint object
     """
     try:
-        result = session.query(Endpoint).filter(Endpoint.name == endpoint_name).one()
         result.time_added = to_local_datetime(result.time_added)
         result.last_requested = to_local_datetime(result.last_requested)
     except NoResultFound:
@@ -127,9 +126,8 @@ def update_endpoint(session, endpoint_name, value):
     :param value: new monitor level
     """
     session.query(Endpoint).filter(Endpoint.name == endpoint_name).update(
-        {Endpoint.monitor_level: value}
+        {Endpoint.value: value}
     )
-    session.flush()
 
 
 def get_last_requested(session):
