@@ -138,13 +138,6 @@ class Config(object):
             file = os.getenv(envvar)
             if log_verbose:
                 log("Running with config from: " + (str(file)))
-
-        if not file:
-            # Travis does not need a config file.
-            if '/home/travis/build/' in os.getcwd():
-                return
-            log("No configuration file specified. Please do so.")
-            return
         try:
             parser = configparser.RawConfigParser()
             parser.read(file)
@@ -188,10 +181,6 @@ class Config(object):
             self.timezone = pytz.timezone(
                 parse_string(parser, 'visualization', 'TIMEZONE', self.timezone.zone)
             )
-
-            if log_verbose:
-                log("version: " + self.version)
-                log("username: " + self.username)
         except AttributeError:
             log('Cannot use configparser in python2.7')
             raise
