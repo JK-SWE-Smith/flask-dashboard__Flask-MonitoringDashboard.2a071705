@@ -14,13 +14,11 @@ def get_outlier_graph(session, endpoint_id):
     :param endpoint_id: id of the endpoint
     :return: a list with data about each CPU performance
     """
-    all_cpus = get_outliers_cpus(session, endpoint_id)
-    cpu_data = [ast.literal_eval(cpu) for cpu in all_cpus]
-
-    return [
-        {'name': 'CPU core %d' % idx, 'values': simplify(data, 50), 'color': get_color(idx)}
-        for idx, data in enumerate(zip(*cpu_data))
-    ]
+    outliers = get_outliers_cpus(session, endpoint_id)
+    result = []
+    for outlier in outliers:
+        result.append(row2dict(outlier))
+    return result
 
 
 def get_outlier_table(session, endpoint_id, offset, per_page):
@@ -32,13 +30,4 @@ def get_outlier_table(session, endpoint_id, offset, per_page):
     :return: a list of length at most 'per_page' with data about each outlier
     """
     table = get_outliers_sorted(session, endpoint_id, offset, per_page)
-    for idx, row in enumerate(table):
-        row.request.time_requested = to_local_datetime(row.request.time_requested)
-        try:
-            row.request_url = row.request_url.decode('utf-8')
-        except Exception as e:
-            log(e)
-        dict_request = row2dict(row.request)
-        table[idx] = row2dict(row)
-        table[idx]['request'] = dict_request
     return table
