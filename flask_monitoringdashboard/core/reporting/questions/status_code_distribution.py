@@ -9,10 +9,9 @@ from flask_monitoringdashboard.database import session_scope
 
 class StatusCodeDistributionReportAnswer(ReportAnswer):
     def __init__(self, is_significant=False, percentages=None):
-        super().__init__('STATUS_CODE_DISTRIBUTION')
-
-        self.percentages = percentages
+        """TODO: Implement this function"""
         self._is_significant = is_significant
+        self.percentages = percentages
 
     def is_significant(self):
         return self._is_significant
