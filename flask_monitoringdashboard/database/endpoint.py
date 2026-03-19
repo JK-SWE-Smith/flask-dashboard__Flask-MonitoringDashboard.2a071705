@@ -95,14 +95,6 @@ def get_endpoint_by_name(session, endpoint_name):
     :param endpoint_name: string with the endpoint name
     :return Endpoint object
     """
-    try:
-        result = session.query(Endpoint).filter(Endpoint.name == endpoint_name).one()
-        result.time_added = to_local_datetime(result.time_added)
-        result.last_requested = to_local_datetime(result.last_requested)
-    except NoResultFound:
-        result = Endpoint(name=endpoint_name)
-        session.add(result)
-        session.flush()
     session.expunge(result)
     return result
 
