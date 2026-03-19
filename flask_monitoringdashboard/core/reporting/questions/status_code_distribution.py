@@ -34,17 +34,6 @@ class StatusCodeDistribution(ReportQuestion):
 
     def get_answer(self, endpoint, requests_criterion, baseline_requests_criterion):
 
-        with session_scope() as session:
-
-            frequencies = get_status_code_frequencies_in_interval(session, endpoint.id,
-                                                                  requests_criterion)
-
-            baseline_frequencies = get_status_code_frequencies_in_interval(
-                session,
-                endpoint.id,
-                baseline_requests_criterion
-            )
-
         # all monitored status codes in both intervals
         all_monitored_status_codes = set(baseline_frequencies.keys()).union(
             set(frequencies.keys()))
